@@ -90,7 +90,28 @@ def create_distances(vertices):
             if i != j:
                 product[i,j] = np.linalg.norm(vertices[i]-vertices[j])
     return product    
-        
+
+def create_ordered_triple(a,c,e):
+    triple = [int(a),int(c),int(e)]
+    m0 = min(triple)
+    triple.remove(m0)
+    m1 = min(triple)
+    triple.remove(m1)
+    return [m0,m1,triple[0]]
+
+def create_triples(args_minima):
+    product = []
+    for a,b in args_minima:
+        for c,d in args_minima:
+            if b ==c and d != a:
+                for e,f in args_minima:
+                    if e == d and f == a:
+                        triple = create_ordered_triple(a,c,e)
+                        if triple not in product:
+                            product.append(triple)
+    l = len(product)
+    return np.array(product)
+
 def main():
     '''
     Do whatever...
@@ -102,17 +123,16 @@ def main():
  
     vertices = create_vertices()
     distances = create_distances(vertices)
-    coords = np.argwhere(distances == distances.min())
-    print (coords)
-    print (vertices[0,:])
-    print (vertices[2,:])
-    print (vertices[8,:])
+    args_minima = np.argwhere(distances == distances.min())
+    Logger.instance.info(args_minima)
+    triples = create_triples(args_minima)
+    Logger.instance.info(triples)
          
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
     ax1 = fig.add_subplot(1,1,1,projection='3d')
     ax1.scatter(vertices[:,0],vertices[:,1],vertices[:,2],c='b')
-    for i,j in coords:
+    for i,j in args_minima:
         ax1.plot([vertices[i,0],vertices[j,0]],[vertices[i,1],vertices[j,1]],[vertices[i,2],vertices[j,2]],c='r')
         
     fig.tight_layout(h_pad=2)
