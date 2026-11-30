@@ -18,7 +18,6 @@
 '''Explore vertices of icosahedron (used for proof of therem R/r)'''
 
 from argparse import ArgumentParser
-from csv import reader
 from logging import basicConfig,getLogger,INFO,FileHandler,StreamHandler,Formatter,DEBUG
 from pathlib import Path
 from time import strftime,time
@@ -65,6 +64,9 @@ class Logger:
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
  
 def create_vertices():
+    '''
+    Populate an array with the vertices for the Icosahedron
+    '''
     phi = (1 + np.sqrt(5))/2
     product = np.zeros((12,3))
     product[0,:] = np.array([0,1,phi])
@@ -84,6 +86,11 @@ def create_vertices():
     return product
 
 def create_distances(vertices):
+    '''
+    Populate an array with the distances between each pair of vertices,
+    setting the dtsnance bweeen each vertex and itself to infinity instead
+    of zero. This facuilitates computation of nearest distinct vertices
+    '''
     product = np.full((12,12),np.inf)
     for i in range(12):
         for j in range(12):
@@ -92,6 +99,9 @@ def create_distances(vertices):
     return product    
 
 def create_ordered_triple(a,c,e):
+    '''
+    Convert a traingle to a canonical form
+    '''
     triple = [int(a),int(c),int(e)]
     m0 = min(triple)
     triple.remove(m0)
@@ -99,7 +109,10 @@ def create_ordered_triple(a,c,e):
     triple.remove(m1)
     return [m0,m1,triple[0]]
 
-def create_triples(args_minima):
+def create_triangles(args_minima):
+    '''
+    Create a collection of unique triangles
+    '''
     product = []
     for a,b in args_minima:
         for c,d in args_minima:
@@ -109,12 +122,12 @@ def create_triples(args_minima):
                         triple = create_ordered_triple(a,c,e)
                         if triple not in product:
                             product.append(triple)
-    l = len(product)
+
     return np.array(product)
 
 def main():
     '''
-    Do whatever...
+    Explore vertices of icosahedron
     '''
     rcParams['text.usetex'] = True
     start  = time()
@@ -125,7 +138,7 @@ def main():
     distances = create_distances(vertices)
     args_minima = np.argwhere(distances == distances.min())
     Logger.instance.info(args_minima)
-    triples = create_triples(args_minima)
+    triples = create_triangles(args_minima)
     Logger.instance.info(triples)
          
     fig = figure(figsize=(12,12))
