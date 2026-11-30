@@ -107,11 +107,14 @@ def main():
     print (vertices[0,:])
     print (vertices[2,:])
     print (vertices[8,:])
-            
+         
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
-    ax1 = fig.add_subplot(1,1,1)
-    
+    ax1 = fig.add_subplot(1,1,1,projection='3d')
+    ax1.scatter(vertices[:,0],vertices[:,1],vertices[:,2],c='b')
+    for i,j in coords:
+        ax1.plot([vertices[i,0],vertices[j,0]],[vertices[i,1],vertices[j,1]],[vertices[i,2],vertices[j,2]],c='r')
+        
     fig.tight_layout(h_pad=2)
     fig.savefig(Path(args.figs)/Path(__file__).stem)    
     elapsed = time() - start
