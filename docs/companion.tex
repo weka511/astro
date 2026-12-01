@@ -50,18 +50,43 @@ This document contains exercises from \cite{ssd}, and expands derivations of som
 
 \section{Structure of the Solar System}
 
-\begin{theorem}[Ratios of radii: exercise 1.1]
+\subsection{Ratios of radii for circumsphere and insphere}
+
+Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r(P)$ the radius of the insphere, and $P^\circ$ the dual of $P$. Exercises 1.1 and 1.2 both require Theorem \ref{thm:ratios:radii}, which depends on Lemma \ref{lemma:dual:ratios}.
+
+\begin{lemma}[Ratios for a polyhedron and its dual]\label{lemma:dual:ratios}
+	$R(P)/r(P)=R(P^\circ)/r(P^\circ)$ 
+\end{lemma}
+
+\begin{proof}
+ The polyhedron and its dual are related as follows\cite{enwiki:1370728380}:
+	\begin{align*}
+		P^\circ =& \{ \vec{q} \vert \vec{q} \cdot \vec{p} \le \rho^2 \; \forall \vec{p} \in P \} \text{. We define an inversion:}\\
+		f(\vec{p}) =& \{ \vec{q} \vert \vec{q} \cdot \vec{p} = \rho^2 \}
+	\end{align*}
+	Then $f$ maps:
+	\begin{enumerate}
+		\item each vertex of $P$ to the plane that includes one face of $P^\circ$;
+		\item each face of $P$ to a vertex of $P^\circ$;
+		\item the circumsphere of $P$ to the insphere of $P^\circ$;\label{lemma:dual:ratios:ci}
+		\item the insphere of $P$ to the circumsphere of $P^\circ$.\label{lemma:dual:ratios:ic}
+	\end{enumerate}
+	Now \ref{lemma:dual:ratios:ci} implies that:
+	\begin{align*}
+		R(P)r(P^\circ)=&\rho^2 \text{, and \ref{lemma:dual:ratios:ic} implies that:}\\
+		r(P)R(P^\circ)=&\rho^2 \text{, whence}\\
+		R(P)r(P^\circ)=&r(P)R(P^\circ) \text{, or, rearranging}\\
+		\frac{R(P)}{r(P)}=&\frac{R(P^\circ)}{r(P^\circ)}
+	\end{align*}
+\end{proof}
+
+
+\begin{theorem}[Ratios of radii: exercise 1.1]\label{thm:ratios:radii}
 	Given a regular polyhedron, let $R$ represent the radius of the circumsphere, $r$ the radius of the insphere. Then for an icosahedron or dodecahedron $R/r=\sqrt{15-6\sqrt{5}}$; for an octahedron and cube $R/r=\sqrt{3}$; and for a tetrahedron $R/r=3$.
 \end{theorem}
 
 \begin{proof}
-	I will consider each polyhedron separately, and use the following lemma.
-	\begin{lemma}[Ratios for a polyhedron and its dual]\label{lemma:dual:ratios}
-		$R/r$ for a polyhedron is the same as $R/r$  for the dual polyhedron\cite{math:30073}
-	\end{lemma}
-	\begin{proof}
-		content...
-	\end{proof}
+	There are five cases, one for each polyhedron.
 
 	\setcounter{case}{0} % Reset counter at the start of the proof
 	
