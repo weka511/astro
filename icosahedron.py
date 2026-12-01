@@ -38,7 +38,6 @@ def parse_args():
     parser.add_argument('--show',default=False,action='store_true',help='Used to display figure')
     return parser.parse_args()
 
-
 class Logger: 
     '''
     Singleton Logger
@@ -113,15 +112,23 @@ def create_triangles(args_minima):
     '''
     Create a collection of unique triangles
     '''
+    def generate_successors(a,b):
+        for c,d in args_minima:
+            if b == c and d != a:
+                yield d
+    
+    def generate_third(d,a):
+        for e,f in args_minima:
+            if e == d and f == a:
+                yield e
+                
     product = []
     for a,b in args_minima:
-        for c,d in args_minima:
-            if b ==c and d != a:
-                for e,f in args_minima:
-                    if e == d and f == a:
-                        triple = create_ordered_triple(a,c,e)
-                        if triple not in product:
-                            product.append(triple)
+        for d in generate_successors(a,b):
+            for e in generate_third(d,a):
+                triple = create_ordered_triple(a,b,e)
+                if triple not in product:
+                    product.append(triple)
 
     return np.array(product)
 
@@ -137,15 +144,14 @@ def main():
     vertices = create_vertices()
     distances = create_distances(vertices)
     args_minima = np.argwhere(distances == distances.min())
-    triples = create_triangles(args_minima)
-    i,j,k = triples[0]
-    Logger.instance.info(f'i={i},j={j},k={k}')
-    Logger.instance.info(f'i: {vertices[i]}')
-    Logger.instance.info(f'j: {vertices[j]}')
-    Logger.instance.info(f'k: {vertices[k]}')
-    Logger.instance.info(f'D[i,j]={distances[i,j]}')
-    Logger.instance.info(f'D[j,k]={distances[j,k]}')
-    Logger.instance.info(f'D[k,i]={distances[k,i]}')
+    for i,j,k in create_triangles(args_minima):
+        Logger.instance.info(f'i={i},j={j},k={k}')
+        Logger.instance.info(f'i: {vertices[i]}')
+        Logger.instance.info(f'j: {vertices[j]}')
+        Logger.instance.info(f'k: {vertices[k]}')
+        Logger.instance.info(f'D[{i},{j}]={distances[i,j]}')
+        Logger.instance.info(f'D[{j},{k}]={distances[j,k]}')
+        Logger.instance.info(f'D[{k},{i}]={distances[k,i]}')
     
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
