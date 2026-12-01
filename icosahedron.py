@@ -137,10 +137,16 @@ def main():
     vertices = create_vertices()
     distances = create_distances(vertices)
     args_minima = np.argwhere(distances == distances.min())
-    Logger.instance.info(args_minima)
     triples = create_triangles(args_minima)
-    Logger.instance.info(triples)
-         
+    i,j,k = triples[0]
+    Logger.instance.info(f'i={i},j={j},k={k}')
+    Logger.instance.info(f'i: {vertices[i]}')
+    Logger.instance.info(f'j: {vertices[j]}')
+    Logger.instance.info(f'k: {vertices[k]}')
+    Logger.instance.info(f'D[i,j]={distances[i,j]}')
+    Logger.instance.info(f'D[j,k]={distances[j,k]}')
+    Logger.instance.info(f'D[k,i]={distances[k,i]}')
+    
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
     ax1 = fig.add_subplot(1,1,1,projection='3d')
