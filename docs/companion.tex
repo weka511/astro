@@ -42,8 +42,7 @@
 
 \maketitle
 \tableofcontents
-\listoffigures
-\listoftheorems[title=List of Theorems,ignore={case}]
+\listoftheorems[ignore={case}]
 \begin{abstract}
 This document contains exercises from \cite{ssd}, and expands derivations of some results.
 \end{abstract}
@@ -107,16 +106,7 @@ Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r
 	\end{case}
 	
 	\begin{case}[Cube]\label{proof:part:cube}
-		Figure \ref{fig:cube} depicts a cube. If a sphere is inscribed in the cube, its radius will be half the side of the cube; without loss of generality we can suppose that $r=1$. The circumscribed sphere will pass through all the vertices of the cube, so its  will be the distance of any vertex from the centre. Since the radius, and hence the half length of any side is one,  $R=\sqrt{1^2+1^2+1^2}=\sqrt{3}$, whence $R=\sqrt{3}$.\qed
-		\begin{figure}[H]
-			\begin{center}
-				\caption{Cube}\label{fig:cube}
-				\begin{tikzpicture}[line width=2pt]
-					\draw (0,2,0) -- (2,2,0) -- (2,0,0) -- (2,0,2) -- (0,0,2) -- (0,2,2) -- cycle;
-					\draw[line cap=round] (2,2,2) -- (0,2,2) (2,2,2) -- (2,0,2) (2,2,2) -- (2,2,0);
-				\end{tikzpicture}
-			\end{center}
-		\end{figure}
+		The following 8 points define the vertices of a cube centered at the origin: $\{(\pm 1,\pm 1, \pm 1)\}$. The circumsphere passes through all 8 points, so clearly $R=\sqrt{1^2+1^2+1^2}=\sqrt{3}$, and the insphere touches each face at its centre, so $r=1$, whence $\frac{R}{r}=\sqrt{3}$.\qed
 	\end{case}
 	
 	\begin{case}[Octahedron]
