@@ -19,6 +19,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
+\usepackage{bigints}
 \usepackage{float}
 \usepackage{gensymb}
 \usepackage{url}
@@ -51,10 +52,16 @@ This document contains exercises from \cite{ssd}, and expands derivations of som
 
 \subsection{Ratios of radii for circumsphere and insphere}
 
-Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r(P)$ the radius of the insphere, and $P^\circ$ the dual of $P$. Exercises 1.1 and 1.2 both require Theorem \ref{thm:ratios:radii}, which depends on Lemma \ref{lemma:dual:ratios}.
+Exercises 1.1 and 1.2 both require Theorem \ref{thm:ratios:radii}, which depends on Lemma \ref{lemma:dual:ratios}.
 
-\begin{lemma}[Ratios for a polyhedron and its dual]\label{lemma:dual:ratios}
-	$R(P)/r(P)=R(P^\circ)/r(P^\circ)$ 
+\begin{lemma}[A polygon and its dual have the same  circumsphere to insphere ratio]\label{lemma:dual:ratios}
+	Let
+	\begin{itemize}
+		\item $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$;
+		\item $r(P)$ the radius of the insphere; and
+		\item $P^\circ$ the dual of $P$.
+	\end{itemize} 
+	Then $R(P)/r(P)=R(P^\circ)/r(P^\circ)$ 
 \end{lemma}
 
 \begin{proof}
@@ -80,13 +87,12 @@ Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r
 	\end{align*}
 \end{proof}
 
-
 \begin{theorem}[Radii of circumsphere and insphere for a  polyhedron]\label{thm:ratios:radii}
-	Given a regular polyhedron, let $R$ represent the radius of the circumsphere, $r$ the radius of the insphere. Then:
+	Given a regular polyhedron $P$:
 	\begin{enumerate}
-		\item for a cube or octahedron, $R/r=\sqrt{3}$;
-		\item  for an icosahedron or dodecahedron, $R/r=\sqrt{15-6\sqrt{5}}$;
-		\item  for a tetrahedron, $R/r=3$.
+		\item for a cube or octahedron, $R(P)/r(P)=\sqrt{3}$;
+		\item  for an icosahedron or dodecahedron, $R(P)/r(P)=\sqrt{15-6\sqrt{5}}$;
+		\item  for a tetrahedron, $R(P)/r(P)=3$.
 	\end{enumerate}
 \end{theorem}
 
@@ -100,11 +106,11 @@ Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r
 	\end{case}
 	
 	\begin{case}[Octahedron]
-		This follows on applying Lemma \ref{lemma:dual:ratios} to Part \ref{proof:part:cube}.
+		This follows on applying Lemma \ref{lemma:dual:ratios} to Case \ref{proof:part:cube}.\qed
 	\end{case}
 	
 	\begin{case}[Icosahedron]\label{proof:part:icosahedron}
-		The vertices of an icosahedron can be written $\left\{ (0,\pm 1,\pm \phi), (\pm 1,\pm \phi,0), (\pm \phi,0, \pm 1) \right\}$, where $\phi=\frac{1+\sqrt{5}}{2}$--\cite{enwiki:1388035650}.
+		The vertices of an icosahedron can be written $\left\{ (0,\pm 1,\pm \phi), (\pm 1,\pm \phi,0), (\pm \phi,0, \pm 1) \right\}$, where $\phi=\frac{1+\sqrt{5}}{2}$.
 		\begin{align*}
 			R^2 =& 1 + \frac{1 + 2\sqrt{5}+5}{4}\\
 			=& \frac{4+1 + 2\sqrt{5}+5}{4} \\
@@ -137,23 +143,32 @@ Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r
 	\end{case}
 	
 	\begin{case}[Dodecahedron]
-		This follows on applying Lemma \ref{lemma:dual:ratios} to Part \ref{proof:part:icosahedron}.
+		This follows on applying Lemma \ref{lemma:dual:ratios} to Case \ref{proof:part:icosahedron}.\qed
 	\end{case}	
 
 	\begin{case}[Tetrahedron]
-		The following 4 points define the vertices of a regular tetrahedron centered at the origin, with $R=\sqrt{\frac{3}{2}}$: $\left \{ (\pm 1,0,-\frac{1}{\sqrt{2}}),(0,\pm 1,\frac{1}{\sqrt{2}})\right\}$: \cite{enwiki:1387742860}.
+		The following 4 points define the vertices of a regular tetrahedron centered at the origin, with $R=\sqrt{\frac{3}{2}}$: $\left \{ (\pm 1,0,-\frac{1}{\sqrt{2}}),(0,\pm 1,\frac{1}{\sqrt{2}})\right\}$.
+		\begin{table}[H]
+			\begin{center}
+				\caption{Distances between distinct points}\label{table:distances:tetrahedron}
+				\begin{tabular}{|l|c|c|c|c|} \hline
+					&$(1,0,-\frac{1}{\sqrt{2}})$&$(-1,0,-\frac{1}{\sqrt{2}})$&$(0,1,\frac{1}{\sqrt{2}})$&$(0,-1,\frac{1}{\sqrt{2}})$\\ \hline
+					$(1,0,-\frac{1}{\sqrt{2}})$&...&$\sqrt{[1-(-1)]^2}=2$&$\sqrt{1^2+1^2+[\frac{2}{\sqrt{2}}]^2}=2$&2\\ \hline
+					$(-1,0,-\frac{1}{\sqrt{2}})$&2&...&$\sqrt{1^2+1^2+[\frac{-2}{\sqrt{2}}]^2}=2$&2\\ \hline
+					$(0,1,\frac{1}{\sqrt{2}})$&2&2&...&2\\ \hline
+					$(0,-1,\frac{1}{\sqrt{2}})$&2&2&2&...\\ \hline
+				\end{tabular}
+			\end{center}
+		\end{table}
 		
-		(Adding the coordinates of 4 points yields $(0,0,0)$, so the centroid is clearly at the origin. Moreover the distance of any of the 4 points from $O$ is $R=\sqrt{1+\frac{1}{2}}=\sqrt{\frac{3}{2}}$.)
-		We now calculate the angles between the vectors from the origin to each pair of points. There are three independent scalar products to be considered:
-		\begin{align*}
-			(1\vec{i} + 0\vec{j} -\frac{1}{\sqrt{2}}\vec{k}) \cdot (-1\vec{i} + 			0\vec{j}-\frac{1}{\sqrt{2}}\vec{k}) =& -1+\frac{1}{2}\\
-			=&-\frac{1}{2}\\
-			(0\vec{i} + 1\vec{j} -\frac{1}{\sqrt{2}}\vec{k}) \cdot (1\vec{i} - 		1\vec{j}-\frac{1}{\sqrt{2}}\vec{k}) =& -\frac{1}{2}\\
-			(1\vec{i} + 0\vec{j} -\frac{1}{\sqrt{2}}\vec{k}) \cdot (0\vec{i} + 1\vec{j} 	-\frac{1}{\sqrt{2}}\vec{k}) =& \frac{1}{2}
-		\end{align*}
-		Clearly the scalar products are equal. Each product is $r^2 \cos{\theta}$, where $\theta$ is the angle between the two vectors, so the cosines of the angles are equal.
+		\begin{enumerate}
+			\item Table \ref{table:distances:tetrahedron} shows that each vertex is equidistant from the others, so they do make a regular tetrahedron.
+			\item Adding the coordinates of the 4 vertices yields $(0,0,0)$, so the centroid is clearly at the origin.
+			\item The distance of any vertex from $O$ is $R=\sqrt{1+\frac{1}{2}}=\sqrt{\frac{3}{2}}$.
+		\end{enumerate}
+	
 		
-		Now we consider the centre of any face, e.g. $\left \{ (\pm 1,0,-\frac{1}{\sqrt{2}}),(0, 1,\frac{1}{\sqrt{2}})\right\}$: this yields $\frac{1}{3}(0,1,-\frac{1}{\sqrt{2}})$, so $r^2=\frac{1}{9} \frac{3}{2}=\frac{1}{6}$. Hence $$R/r=\sqrt{\frac{3/2} {1/6}}=\sqrt{\frac{3 \times 3 \times 2}{2}} = 3$$.\qed
+		Now we consider the centroid of any face, e.g. $\left \{ (\pm 1,0,-\frac{1}{\sqrt{2}}),(0, 1,\frac{1}{\sqrt{2}})\right\}$: this yields $\frac{1}{3}(0,1,-\frac{1}{\sqrt{2}})$, so $r^2=\frac{1}{9} \frac{3}{2}=\frac{1}{6}$. Hence $$R/r=\sqrt{\frac{3/2} {1/6}}=\sqrt{\frac{3 \times 3 \times 2}{2}} = 3$$.
 	\end{case}
 \end{proof}
 
@@ -168,24 +183,30 @@ Let $R(P)$ denote the radius of the circumsphere of a regular polyhedron $P$, $r
 I will follow the treatment in \cite{baez2005Kepler}; the energy is given by:
 \begin{align*}
 	E =& \frac{m}{2}\big[\dot{x}^2 + \dot{y}^2 \big] + \frac{1}{2}k\big[x^2 + y^2\big]\\
-	=& \frac{m}{2}\big[\dot{r}^2 + r^2\dot{\theta}^2 \big] + \frac{1}{2}k r^2 
+	=& \frac{m}{2}\big[\dot{r}^2 + r^2\dot{\theta}^2 \big] + \frac{1}{2}k r^2 \numberthis \label{eq:E}
 \end{align*}
 From Kepler's 2nd law:
 \begin{align*}
-	h =& r^2\dot{\theta} \numberthis \label{eq:kepler:2}\\
+	h =& r^2\dot{\theta} \text{, so \eqref{eq:E} becomes} \numberthis \label{eq:kepler:2}\\
 	E =& \frac{m}{2}\big[\dot{r}^2 + \frac{h^2}{r^2} \big] + \frac{1}{2}k r^2\\
 	\frac{2E}{m} =& \dot{r}^2 + \frac{h^2}{r^2} + \frac{k}{m} r^2\\
-	\dot{r} =& \sqrt{\frac{2E}{m}-\frac{h^2}{r^2} - \frac{k}{m} r^2}
+	\dot{r} =& \sqrt{\frac{2E}{m}-\frac{h^2}{r^2} - \frac{k}{m} r^2} \numberthis \label{eq:dot:r}
 \end{align*}
 We need the dependence of $r$ on $\theta$ to understand the shape of the orbit.
 \begin{align*}
 	\dot{r} =& \frac{dr}{d\theta} \dot{\theta} \\
-	=& \frac{dr}{d\theta} \frac{h}{r^2}\text{, using \eqref{eq:kepler:2} again}\\
-	\frac{dr}{d\theta} =& \frac{r^2}{h} \sqrt{\frac{2E}{m}-\frac{h^2}{r^2} - \frac{k}{m} r^2} \text{. Following \cite{goldstein1950mechanics} we change the variable}\\
+	=& \frac{dr}{d\theta} \frac{h}{r^2}\text{, using \eqref{eq:kepler:2} again. Then \eqref{eq:dot:r} yields}\\
+	\frac{dr}{d\theta} =& \frac{r^2}{h} \sqrt{\frac{2E}{m}-\frac{h^2}{r^2} - \frac{k}{m} r^2} 
+\end{align*}
+Following \cite{goldstein1950mechanics} we change the variable:
+\begin{align*}
 	u =& \frac{1}{r} \numberthis \label{eq:introduce:u}\\
 	-\frac{1}{\cancel{u^2}} \frac{du}{d\theta} =& \frac{1}{h \cancel{u^2}} \sqrt{\frac{2E}{m}- h^2 u^2 - \frac{k}{m u^2} } \\
-	 \frac{du}{d\theta} =& -\frac{1}{h} \sqrt{\frac{2E}{m}- h^2 u^2 - \frac{k}{m u^2} } \text{. Again change the variable, following \cite{goldstein1950mechanics}}\\
-	 u^2 =& z \numberthis \label{eq:introduce:z}\\
+	 \frac{du}{d\theta} =& -\frac{1}{h} \sqrt{\frac{2E}{m}- h^2 u^2 - \frac{k}{m u^2} }
+	\end{align*}
+Following \cite{goldstein1950mechanics} we change the variable a second time:
+\begin{align*}
+	 z =&u^2 \numberthis \label{eq:introduce:z}\\
 	 \frac{dz}{d\theta} =& 2u \frac{du}{d\theta}\\
 	 =& -\frac{2}{h} u \sqrt{\frac{2E}{m}- h^2 u^2 - \frac{k}{m u^2}}\\
 	 =& -\frac{2}{h}  \sqrt{\frac{2Eu^2}{m}- h^2 u^4 - \frac{k}{m} }\\
@@ -193,28 +214,21 @@ We need the dependence of $r$ on $\theta$ to understand the shape of the orbit.
 	\theta =& -\frac{1}{2}\int \frac{dz}{\sqrt{\frac{2E z}{mh^2}- z^2 - \frac{k}{mh^2} }}  \numberthis \label{eq:theta}
 \end{align*}
 
-We need the following Lemma to integrate \eqref{eq:theta} .
+We can integrate \eqref{eq:theta} using Lemma \ref{lem:integral1} and Corollary \ref{cor:integral1}.
 \begin{lemma}[$\int \frac{dx}{\sqrt{1-x^2}}=-\arccos x + C$]\label{lem:integral1}
-	\begin{align*}
-		\int \frac{dx}{\sqrt{1-x^2}} =& -\arccos x + C
-	\end{align*}
 \end{lemma}
 
 \begin{proof}
 	Substituting $\theta : x=\cos{\theta}$
 	\begin{align*}
 		\int \frac{dx}{\sqrt{1-x^2}} =& \int \frac{- \sin{\theta} d\theta}{\sqrt{1-(\cos{\theta})^2}}\\
-		=&\int \frac{- \sin{\theta} d\theta}{\sqrt{(\sin{\theta})^2}}\\
-		=&\int \frac{- \cancel{\sin{\theta}} d\theta}{\cancel{\sin{\theta}}}\\
+		=&- \int \frac{\cancel{\sin{\theta}} d\theta}{\cancel{\sqrt{(\sin{\theta})^2}}}\\
 		=&-\theta + C\\
 		=& -\arccos x + C
 	\end{align*}
 \end{proof}
 
 \begin{corollary}[$\int \frac{dx}{\sqrt{-a^2x^2 + 2bx +c}}=-\arccos{\frac{x-\frac{b}{a^2}}{\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}} + C$]\label{cor:integral1}
-	\begin{align*}
-		\int \frac{dx}{\sqrt{-a^2x^2 + 2bx +c}} =& -\arccos{\frac{x-\frac{b}{a^2}}{\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}} + C
-	\end{align*}
 \end{corollary}
 
 \begin{proof}
@@ -222,7 +236,7 @@ We need the following Lemma to integrate \eqref{eq:theta} .
 		\int \frac{dx}{\sqrt{-a^2x^2 + 2bx +c}} =& \frac{1}{a} \int \frac{dx}{\sqrt{- x^2 + 2\frac{b}{a^2}x +\frac{c}{a^2}}}\\
 		=& \frac{1}{a} \int \frac{dx}{\sqrt{- x^2 + 2\frac{b}{a^2}x -\frac{b^2}{a^4} + \frac{b^2}{a^4} +\frac{c}{a^2}}}\\
 		=& \frac{1}{a} \int \frac{dx}{\sqrt{- (x-\frac{b}{a^2})^2 +  \frac{b^2}{a^4} +\frac{c}{a^2}}}\\
-		=&\frac{1}{a\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}\int \frac{dx}{\sqrt{1-\bigg[\frac{x-\frac{b}{a^2}}{\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}\bigg]^2}}\\
+		=&\frac{1}{a\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}\bigintss \frac{dx}{\sqrt{1-\bigg[\frac{x-\frac{b}{a^2}}{\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}\bigg]^2}}\\
 		=& \frac{1}{a} \int \frac{dx^\prime}{\sqrt{1-x^{\prime 2}}} \textit{, where $x^\prime = \frac{x-\frac{b}{a^2}}{\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}$}\\
 		=&-\arccos{x^\prime} + C \text{, from Lemma \ref{lem:integral1}}\\
 		=&-\arccos{\frac{x-\frac{b}{a^2}}{\sqrt{\frac{b^2}{a^4} +\frac{c}{a^2}}}} + C
@@ -234,16 +248,18 @@ From \eqref{eq:theta}
 	\theta =& -\frac{1}{2}\int \frac{dz}{\sqrt{\frac{2E z}{mh^2}- z^2 - \frac{k}{mh^2} }} \text{. Define}\\
 	a =& 1\\
 	b =& \frac{E}{mh^2}\\
-	c =& \frac{k}{mh^2} \text{, then Corollary \ref{cor:integral1} gives}\\
+	c =& \frac{k}{mh^2}
+\end{align*}
+Corollary \ref{cor:integral1} gives:
+\begin{align*}
 	z =& \sqrt{[b^2 +c]}\cos{(-2\theta) + C}\\
-	u^2 =& \sqrt{[b^2 +c]}\cos{(-2\theta) + C} \text{, on applying \ref{eq:introduce:z}}\\
-	r^2 =& \frac{1}{[\sqrt{b^2 +c}]\cos{2\theta + C}} \text{, on applying \ref{eq:introduce:u}, which becomes:}\\
+	u^2 =& \sqrt{[b^2 +c]}\cos{(-2\theta) + C} \text{, on applying \eqref{eq:introduce:z}}\\
+	r^2 =& \frac{1}{[\sqrt{b^2 +c}]\cos{2\theta + C}} \text{, on applying \eqref{eq:introduce:u}, which becomes:}\\
 	r^2 =& \frac{1}{\sqrt{[\frac{E^2}{m^2 h^4} +\frac{k}{m h^2}]}\cos{2\theta+ C}} \numberthis \label{eq:r:theta}
 \end{align*}
 
-\begin{lemma}[The locus of \eqref{eq:r:theta} is an ellipse, centered at the origin]\label{lem:ellipse}
-	If $C > \frac{E^2}{m^2 h^4} + \frac{k}{m h^2}$, the locus of \eqref{eq:r:theta} is an ellipse, centered at the origin.
-\end{lemma}
+\begin{lemma}[If $C > \frac{E^2}{m^2 h^4} + \frac{k}{m h^2}$, the locus of \eqref{eq:r:theta} is an ellipse, centered at the origin.]\label{lem:ellipse}
+	\end{lemma}
 
 \begin{proof}
 	Rewrite \eqref{eq:r:theta}:
@@ -423,7 +439,7 @@ The solution $\vec{x}$ will be approximated using Gauss-Legendre method\cite{enw
 		\vec{k} =& h \vec{f} (\vec{x(t)} + \mathbf{B} \vec{k}) \text{, as described in \cite{gear1971numerical}, and}\\
 		 \mathbf{B}=&\big[\beta_{ij}\big] \text{ and $\vec{\gamma}$ are specified in \cite{enwiki:1380988460}}
 \end{align*}
-Using Newton's method\cite{enwiki:1380778120} to determine $\vec{k}$: 
+Using Newton's method to determine $\vec{k}$: 
 \begin{align*}
 	\mathbf{J_F}(\vec{k_n})(\vec{k_{n+1}}-\vec{k_n}) =& -\vec{F}(\vec{k_n}) \text{, where}\\
 	\vec{F}(\vec{k}) =& hf(\vec{y_n} + \boldmath{B} \vec{k}) -	\vec{k}
