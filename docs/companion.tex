@@ -20,15 +20,15 @@
 \usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{bigints}
+\usepackage{cancel}
 \usepackage{float}
 \usepackage{gensymb}
-\usepackage{url}
 \usepackage{mathtools}
-\usepackage[nottoc]{tocbibind}
-\usepackage{cancel}
-\usepackage{thmtools} 
-\usepackage{tikz}
-\usetikzlibrary{3d, calc}
+\usepackage[nottoc]{tocbibind}\usepackage{thmtools} 
+%\usepackage{tikz}
+\usepackage{url}
+
+%\usetikzlibrary{3d, calc}
 %opening
 \title{Companion to Solar System Dynamics}
 \author{Simon Crase}
@@ -404,49 +404,44 @@ Substituting in (\ref{eq:Pj})
 
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
-\begin{theorem}[$-\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}-\vec{\hat{r}}$ lies in the orbital plane]
+\begin{theorem}[Laplace-Runge-Lenz vector]
 	Define:
 	\begin{align*}
-		\vec{e}=&-\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}-\vec{\hat{r}} \text{, where:}\\
-		\vec{h}=& \text{ is the angular momentum per unit mass}\\
+		\vec{e} \triangleq & -\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}-\vec{\hat{r}} \text{, where:}\\
+		\vec{h}=& \vec{r} \times \vec{\dot {r}} \text{, the angular momentum per unit mass}\\
 		\vec{v}=& \text{ is the velocity}\\
 		\vec{\hat{r}}=& \text{ is the unit radial vector}
 	\end{align*}
 	Then:
 	\begin{enumerate}
-		\item $\vec{e}$ lies in the orbital plane;
-		\item $\vec{e}$ is a constant of motion;
-		\item the orbit is an ellipse of eccentricity $\lvert \vec{e} \rvert$, and longitude of pericentre $\varpi$ equal to the angle between $\vec{e}$ and the reference $\vec{x}$ direction.
+		\item $\vec{e}$ lies in the orbital plane;\label{thm:2:4:claim1}
+		\item $\vec{e}$ is a constant of motion;\label{thm:2:4:claim2}
+		\item the orbit is an ellipse of eccentricity $\lvert \vec{e} \rvert$, and longitude of pericentre $\varpi$ equal to the angle between $\vec{e}$ and the reference $\vec{x}$ direction.\label{thm:2:4:claim3}
 	\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-	From \cite{ssd}[(2.6)]
+	By definition, $\vec{h}$ is perpendicular to the orbital plane, so $-\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}$ lies in the orbital plane, as does $\vec{\hat{r}}$. This suffices to prove claim \ref{thm:2:4:claim1}.
+	
 	\begin{align*}
-		\vec{h}\times\vec{v} =& (\vec{r} \times \vec{\dot{r}}) \times \vec{v} \text{, now use the well known identity \cite{enwiki:1358416384}}\\
-		\vec{a}\times(\vec{b}\times\vec{c})=&(\vec{a}\cdot\vec{c})\vec{b}-(\vec{a}\cdot\vec{b})\vec{c}\\
-		\vec{h}\times\vec{v} =& -\vec{v} \times (\vec{r} \times \vec{\dot{r}})  \\
-		=&(\vec{v}\cdot\vec{r})\vec{\dot{r}} - (\vec{v} \cdot \vec{\dot{r}}) \vec{r}\\
-		=&(\vec{\dot{r}}\cdot\vec{r})\vec{\dot{r}} - (\vec{\dot{r}} \cdot \vec{\dot{r}}) \vec{r}
+		\vec{e} =& -\frac{(\vec{h}\times\dot{\vec{r}})}{\mathcal{G}(m_1+m_2)} - \frac{\vec{r}}{r}\\
+		\dot{\vec{e}} =& -\frac{(\vec{r} \times \vec{\dot {r}} )\times \ddot{\vec{r}}}{\mathcal{G}(m_1+m_2)} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2}\\
+		=& \frac{\ddot{\vec{r}} \times (\vec{r} \times \vec{\dot {r}} )}{\mathcal{G}(m_1+m_2)} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2}\\
+		=& \frac{(\ddot{\vec{r}} \cdot \vec{\dot {r}})}{\mathcal{G}(m_1+m_2)} \vec{r} - \frac{(\ddot{\vec{r}} \cdot \vec{r})}{\mathcal{G}(m_1+m_2)} \vec{\dot {r}} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2}
 	\end{align*}
-	Now use \cite{ssd}[(2.7)]
+	From \cite[(2.7,2.8)]{ssd}
 	\begin{align*}
-		\vec{r} =& r \vec{\hat{r}}\\
-		\vec{\dot{r}} =& \dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}}\\
-		\vec{h}\times\vec{v} =& r[(\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}})\cdot \vec{\hat{r}}](\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}}) - r [(\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}}) \cdot (\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}})]  \vec{\hat{r}} \numberthis \label{eq:h:v:vector}
+		\dot{\vec{r}} =& \dot{r} \hat{\vec{r}} + r \dot{\theta} \hat{\vec{\theta}}\\
+		\ddot{\vec{r}} =& (\ddot{r} -r \theta^2) \hat{\vec{r}} + \big[\frac{1}{r}\cancel{\frac{d}{dt}(r^2\dot{\theta})}\big]\hat{\vec{\theta}} \\
+		=& - \frac{\mathcal{G}(m_1+m_2)}{r^2} \hat{\vec{r}} \text{, using \cite[(2.11)]{ssd}}
 	\end{align*}
-	Using the orthnormality of $\vec{\hat{r}}$ and $\vec{\hat{\theta}}$
 	\begin{align*}
-		\vec{\hat{r}} \cdot \vec{\hat{r}} =& 1\\
-		\vec{\hat{\theta}} \cdot \vec{\hat{\theta}} =& 1\\
-		\vec{\hat{r}} \cdot \vec{\hat{\theta}} =& 0
+		\dot{\vec{e}} =& - \frac{\dot{r}}{r^2}\vec{r} + \frac{r}{r^2}\big[\dot{r} \hat{\vec{r}} + r \dot{\theta} \hat{\vec{\theta}}\big] - \frac{\dot{r} \hat{\vec{r}} + r \dot{\theta} \hat{\vec{\theta}}}{r}+\frac{\dot{r}\vec{r}}{r^2}
 	\end{align*}
-	\eqref{eq:h:v:vector} becomes:
-	\begin{align*}
-		(\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}})\cdot \vec{\hat{r}}=&\dot{r}\\
-		 (\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}}) \cdot (\dot{r} \vec{\hat{r}} + r \dot{\theta} \vec{\hat{\theta}}) =& \dot{r}^2 +r^2\dot{\theta}^2\\
-		\vec{h}\times\vec{v} =& r\big[\dot{r}(\cancel{\dot{r} \vec{\hat{r}}} + r \dot{\theta} \vec{\hat{\theta}})-[\cancel{\dot{r}^2} +r^2\dot{\theta}^2]\vec{\hat{r}}\big]
-	\end{align*}
+
+
+	
+	\emph{Calculate $\vec{e}.\vec{r}$ in two different forms...}
 \end{proof}
 
 \section{The Restricted 3 Body Problem}
