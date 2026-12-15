@@ -433,14 +433,12 @@ Substituting in (\ref{eq:Pj})
 	\begin{align*}
 		\dot{\vec{r}} =& \dot{r} \hat{\vec{r}} + r \dot{\theta} \hat{\vec{\theta}}\\
 		\ddot{\vec{r}} =& (\ddot{r} -r \theta^2) \hat{\vec{r}} + \big[\frac{1}{r}\cancel{\frac{d}{dt}(r^2\dot{\theta})}\big]\hat{\vec{\theta}} \\
-		=& - \frac{\mathcal{G}(m_1+m_2)}{r^2} \hat{\vec{r}} \text{, using \cite[(2.11)]{ssd}}
-	\end{align*}
-	So \eqref{eq:e} becomes:
-	\begin{align*}
+		=& - \frac{\mathcal{G}(m_1+m_2)}{r^2} \hat{\vec{r}} \text{, using \cite[(2.11)]{ssd}. So \eqref{eq:e} becomes:}\\
 		\dot{\vec{e}} =& - \xcancel{\frac{\dot{r}}{r^2}\vec{r}} + \frac{r}{r^2}\big[\bcancel{\dot{r} \hat{\vec{r}}} + \cancel{r \dot{\theta} \hat{\vec{\theta}}}\big] - \frac{\bcancel{\dot{r} \hat{\vec{r}}} + \cancel{r \dot{\theta} \hat{\vec{\theta}}}}{r}+\xcancel{\frac{\dot{r}\vec{r}}{r^2}}\\
-		=& \vec{0} \text{, whence $\vec{e}$ is a constant of motion, as required by claim \ref{thm:2:4:claim2}.}
+		=& \vec{0}
 	\end{align*}
 	
+	This shows that $\vec{e}$ is a constant of motion, as required by claim \ref{thm:2:4:claim2}. For claim \ref{thm:2:4:claim3} we calculate $\vec{e} \cdot \vec{r}$.
 	\begin{align*}
 		\vec{e} \cdot \vec{r} =& \big[-\frac{(\vec{h}\times\dot{\vec{r}})}{\mathcal{G}(m_1+m_2)} - \frac{\vec{r}}{r}\big]\cdot \vec{r} \\
 		=& -\frac{(\vec{h}\times\dot{\vec{r}})\cdot \vec{r}}{\mathcal{G}(m_1+m_2)}  - r\\
@@ -464,7 +462,7 @@ Substituting in (\ref{eq:Pj})
 		\theta^\prime = & \theta-\varpi\\
 		e =& \lvert \vec{e} \rvert
 	\end{align*}
-	This establishes Claim \ref{thm:2:4:claim3}.
+	This establishes claim \ref{thm:2:4:claim3}.
 \end{proof}
 
 \section{The Restricted 3 Body Problem}
