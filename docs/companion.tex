@@ -407,9 +407,9 @@ Substituting in (\ref{eq:Pj})
 \begin{theorem}[Laplace-Runge-Lenz vector]
 	Define:
 	\begin{align*}
-		\vec{e} \triangleq & -\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}-\vec{\hat{r}} \text{, where:}\\
-		\vec{h}=& \vec{r} \times \vec{\dot {r}} \text{, the angular momentum per unit mass}\\
-		\vec{v}=& \text{ is the velocity}\\
+		\vec{e} \triangleq & -\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}-\vec{\hat{r}} \text{, where:} \numberthis \label{eq:defn:laplace:runge:lenz} \\
+		\vec{h}=& \vec{r} \times \vec{\dot {r}} \\
+		\vec{v}=& \dot{\vec{r}} \text{ is the velocity}\\
 		\vec{\hat{r}}=& \text{ is the unit radial vector}
 	\end{align*}
 	Then:
@@ -421,13 +421,13 @@ Substituting in (\ref{eq:Pj})
 \end{theorem}
 
 \begin{proof}
-	By definition, $\vec{h}$ is perpendicular to the orbital plane, so $-\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}$ lies in the orbital plane, as does $\vec{\hat{r}}$. This suffices to prove claim \ref{thm:2:4:claim1}.
+	From the definition of the vector product, $\vec{h}$ is perpendicular to the orbital plane, so $-\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}$ lies in the orbital plane, as does $\vec{\hat{r}}$ and, hence, $\vec{e}$. This suffices to establish claim \ref{thm:2:4:claim1}. Now, from \eqref{eq:defn:laplace:runge:lenz}:
 	
 	\begin{align*}
 		\vec{e} =& -\frac{(\vec{h}\times\dot{\vec{r}})}{\mathcal{G}(m_1+m_2)} - \frac{\vec{r}}{r}\\
 		\dot{\vec{e}} =& -\frac{(\vec{r} \times \vec{\dot {r}} )\times \ddot{\vec{r}}}{\mathcal{G}(m_1+m_2)} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2}\\
 		=& \frac{\ddot{\vec{r}} \times (\vec{r} \times \vec{\dot {r}} )}{\mathcal{G}(m_1+m_2)} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2}\\
-		=& \frac{(\ddot{\vec{r}} \cdot \vec{\dot {r}})}{\mathcal{G}(m_1+m_2)} \vec{r} - \frac{(\ddot{\vec{r}} \cdot \vec{r})}{\mathcal{G}(m_1+m_2)} \vec{\dot {r}} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2}
+		=& \frac{(\ddot{\vec{r}} \cdot \vec{\dot {r}})}{\mathcal{G}(m_1+m_2)} \vec{r} - \frac{(\ddot{\vec{r}} \cdot \vec{r})}{\mathcal{G}(m_1+m_2)} \vec{\dot {r}} - \frac{\dot{\vec{r}}}{r} + \frac{\dot{r}\vec{r}}{r^2} \numberthis \label{eq:e}
 	\end{align*}
 	From \cite[(2.7,2.8)]{ssd}
 	\begin{align*}
@@ -435,13 +435,36 @@ Substituting in (\ref{eq:Pj})
 		\ddot{\vec{r}} =& (\ddot{r} -r \theta^2) \hat{\vec{r}} + \big[\frac{1}{r}\cancel{\frac{d}{dt}(r^2\dot{\theta})}\big]\hat{\vec{\theta}} \\
 		=& - \frac{\mathcal{G}(m_1+m_2)}{r^2} \hat{\vec{r}} \text{, using \cite[(2.11)]{ssd}}
 	\end{align*}
+	So \eqref{eq:e} becomes:
 	\begin{align*}
-		\dot{\vec{e}} =& - \frac{\dot{r}}{r^2}\vec{r} + \frac{r}{r^2}\big[\dot{r} \hat{\vec{r}} + r \dot{\theta} \hat{\vec{\theta}}\big] - \frac{\dot{r} \hat{\vec{r}} + r \dot{\theta} \hat{\vec{\theta}}}{r}+\frac{\dot{r}\vec{r}}{r^2}
+		\dot{\vec{e}} =& - \xcancel{\frac{\dot{r}}{r^2}\vec{r}} + \frac{r}{r^2}\big[\bcancel{\dot{r} \hat{\vec{r}}} + \cancel{r \dot{\theta} \hat{\vec{\theta}}}\big] - \frac{\bcancel{\dot{r} \hat{\vec{r}}} + \cancel{r \dot{\theta} \hat{\vec{\theta}}}}{r}+\xcancel{\frac{\dot{r}\vec{r}}{r^2}}\\
+		=& \vec{0} \text{, whence $\vec{e}$ is a constant of motion, as required by claim \ref{thm:2:4:claim2}.}
 	\end{align*}
-
-
 	
-	\emph{Calculate $\vec{e}.\vec{r}$ in two different forms...}
+	\begin{align*}
+		\vec{e} \cdot \vec{r} =& \big[-\frac{(\vec{h}\times\dot{\vec{r}})}{\mathcal{G}(m_1+m_2)} - \frac{\vec{r}}{r}\big]\cdot \vec{r} \\
+		=& -\frac{(\vec{h}\times\dot{\vec{r}})\cdot \vec{r}}{\mathcal{G}(m_1+m_2)}  - r\\
+		=& -\frac{(\dot{\vec{r}} \times \vec{r}) \cdot \vec{h}}{\mathcal{G}(m_1+m_2)}  - r\\
+		=& \frac{\vec{h} \cdot \vec{h}}{\mathcal{G}(m_1+m_2)}  - r\\
+		=& p - r \numberthis \label{eq:e:dot:r}\\
+		&\text{where p is the \emph{semilatus rectum} \cite[(2.16)]{ssd}}\\
+		p =& \frac{h^2}{\mathcal{G}(m_1+m_2)}
+	\end{align*}
+	Let $\theta^\prime$ be the angle between $\vec{e}$ and $\vec{r}$. We can express the scalar product in a different way:
+	\begin{align*}
+		\vec{e} \cdot \vec{r} =& \lvert \vec{e} \rvert r \cos{\theta^\prime} \\
+		=& \lvert \vec{e} \rvert \frac{p \cos \theta^\prime}{1+e\cos(\theta-\varpi)} \text{, where }\\
+		e =& \text{the eccentricity of the orbit}\\
+		\varpi =& \text{the longitude of the pericentre.}
+	\end{align*}
+	(We do not \emph{assume} $e=\lvert \vec{e} \rvert$, which is part of Claim \ref{thm:2:4:claim3}.) Now use \eqref{eq:e:dot:r}
+	\begin{align*}
+		\vec{e} \cdot \vec{r} =& p - \frac{p}{1+e\cos(\theta-\varpi)}\\
+		\cancel{p}[1+e\cos(\theta-\varpi)] - \cancel{p} 1 =& \lvert \vec{e} \rvert \cancel{p} \cos \theta^\prime \text{, which is true \emph{iff}}\\
+		\theta^\prime = & \theta-\varpi\\
+		e =& \lvert \vec{e} \rvert
+	\end{align*}
+	This establishes Claim \ref{thm:2:4:claim3}.
 \end{proof}
 
 \section{The Restricted 3 Body Problem}
