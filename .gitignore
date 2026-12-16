@@ -77,3 +77,7 @@ target/
 *.ist
 *.out
 *.loe
+*.acn
+*.acr
+*.alg
+*.glsdefs
