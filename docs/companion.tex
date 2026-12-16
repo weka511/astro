@@ -23,6 +23,7 @@
 \usepackage{cancel}
 \usepackage{float}
 \usepackage{gensymb}
+\usepackage[toc,acronym,nonumberlist]{glossaries}
 \usepackage{mathtools}
 \usepackage[nottoc]{tocbibind}\usepackage{thmtools} 
 %\usepackage{tikz}
@@ -38,12 +39,18 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{case}{Case}
+\makeglossaries
 
+\newglossaryentry{gls:impact:parameter}{
+	name={impact parameter},
+	description={The perpendicular distance between the path of a projectile and the center of a potential field U(r) created by an object that the projectile is approaching }\cite{enwiki:1313135484}}
+	
 \begin{document}
 
 \maketitle
 \tableofcontents
 \listoftheorems[ignore={case}]
+
 \begin{abstract}
 This document contains exercises from \cite{ssd}, and expands derivations of some results.
 \end{abstract}
@@ -402,6 +409,8 @@ Substituting in (\ref{eq:Pj})
 =& -0.426885803
 \end{align*}
 
+\subsection{Exercise 2.3}
+\gls{gls:impact:parameter}
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
 \begin{theorem}[Laplace-Runge-Lenz vector]
@@ -741,6 +750,10 @@ Verlet integration gives\cite{young2014physics}:
 	p_i\big[t+h\big] =&	p_i\big[t+h/2\big] + (h/2) \dot{p_i}\big[t+h\big] + \bigO{h^2} \text{, or, using \eqref{eq:hamilton:q},}\\
 	=&	p_i\big[t+h/2\big] - (h/2) \frac{\partial H}{\partial q_i}\big[t+h\big] + \bigO{h^2} \numberthis \label{eq:verlet:3}
 \end{align*}
+
+% glossary: may need command makeglossaries.exe companion
+\printglossaries
+
 \bibliographystyle{unsrt}
 \bibliography{astro}
 
