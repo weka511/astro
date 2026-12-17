@@ -40,10 +40,11 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{case}{Case}
 \makeglossaries
+\renewcommand{\glstextformat}[1]{\textbf{\em #1}}
 
 \newglossaryentry{gls:impact:parameter}{
 	name={impact parameter},
-	description={The perpendicular distance between the path of a projectile and the center of a potential field U(r) created by an object that the projectile is approaching }\cite{enwiki:1313135484}}
+	description={The perpendicular distance between the path of a projectile and the center of a potential field U(r) created by an object that the projectile is approaching }\cite{enwiki:1313135484}. }
 	
 \begin{document}
 
@@ -308,113 +309,52 @@ Corollary \ref{cor:integral1} gives:
 	\end{align*}
 
 \end{proof}
-\subsection{The Orbit in Space--\cite[Section 2.8]{ssd}}
 
-From  \cite[(2.119) and (2.120)]{ssd}:
+
+\subsection{Exercise 2.3: A test particle approaches a planet}
+A test particle approaches a planet of mass $M$ and radius $R$ from infinity with speed $v_\infty$ and an \gls{gls:impact:parameter} $p$. (Note that \cite[Section 2.3]{ssd} uses $p$ to denote the semi-latus rectum, which is not in general equal to the impact parameter.)
+
+\begin{lemma}[The impact parameter of a hyperbola is equal to the semi-minor axis]
+\end{lemma}
+
+\begin{proof}
+	Without loss of generality, use the major and minor axes as coordinates. Then the hyperbola has the equation:
+	\begin{align*}
+		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{, then the asymptotes have the equation}\\
+		y =& \pm \frac{b}{a} x \text{, and the focii are at}\\
+		(\pm c,0)=&(\pm \sqrt{a^2 + b^2})
+	\end{align*}
+	We will consider the asymptote and focus for the positive case in the last two equations.
+	\begin{align*}
+		y =& \frac{b}{a} x \\
+		p^2 =& {\Large \min_x} \bigg[(x-c)^2 + y^2\bigg]\\
+		=& {\Large \min_x} \bigg[(x-c)^2 + \frac{b^2}{a^2}x^2\bigg]\\
+		=& {\Large \min_x} \bigg[(1+\frac{b^2}{a^2})x^2 - 2cx\bigg] + c^2\\
+		=& {\Large \min_x}\bigg[\frac{c^2}{a^2}x^2 - 2cx\bigg] + c^2\\
+		=& {\Large \min_x} \frac{c^2}{a^2} \bigg[x^2 - 2\frac{a^2}{c}x + \frac{a^4}{c^2}\bigg] +  c^2 - a^2\\
+		=& \cancel{a^2} + b^2 - \cancel{a^2}
+	\end{align*}
+\end{proof}
+
+From \cite[(2.28)]{ssd}
 \begin{align*}
-P_1 =& \begin{pmatrix}
-\cos \omega & - \sin \omega & 0\\
-\sin \omega & cos \omega & 0\\
-0 & 0  & 1
-\end{pmatrix}
-\text{, }
-P_2 = \begin{pmatrix}
-1 & 0 & 0\\
-0 & \cos I & - \sin I\\
-0 & \sin I & \cos I
-\end{pmatrix}
-\text{, }
-P_3 =& \begin{pmatrix}
-\cos \Omega & - \sin \Omega & 0\\
-\sin \Omega & cos \Omega & 0\\
-0 & 0  & 1
-\end{pmatrix}
-\end{align*}
-$\varpi$
-\begin{align*}
-P_j \triangleq& P_3 P_2 P_1\\
- =& P_3 \begin{pmatrix}
-1 & 0 & 0\\
-0 & \cos I & - \sin I\\
-0 & \sin I & cos I
-\end{pmatrix}
-\begin{pmatrix}
-\cos \omega & - \sin \omega & 0\\
-\sin \omega & cos \omega & 0\\
-0 & 0  & 1
-\end{pmatrix} \\
-=& \begin{pmatrix}
-\cos \Omega & - \sin \Omega & 0\\
-\sin \Omega & cos \Omega & 0\\
-0 & 0  & 1
-\end{pmatrix}
-\begin{pmatrix}
-\cos \omega & -\sin \omega & 0\\
-\cos I \sin \omega & \cos I \cos \omega & - \sin I\\
-\sin I \sin \omega & \sin I \cos \omega & cos I
-\end{pmatrix}\\
-=&\begin{pmatrix*}[l]
-\cos \Omega \cos \omega - \sin \Omega \cos I \sin \omega&-\cos \Omega \sin \omega - \sin \Omega \cos I \cos \omega& \sin \Omega \sin I\\
-\sin \Omega \cos \omega + \cos \Omega \cos I \sin \omega& - \sin \Omega \sin \omega + \cos \Omega \cos I \cos \omega& - \cos \Omega \sin I \\
-\sin I \sin \omega & \sin I \cos \omega & cos I
-\end{pmatrix*}\numberthis \label{eq:Pj}
+	\frac{1}{2}v^2 - \frac{GM}{r} =& \frac{1}{2}v_\infty^2 \text{, since}\\
+	m_1 =& M\\
+	m_2 \approxeq 0
 \end{align*}
 
-\begin{align*}
-\begin{bmatrix*}[c]
-X\\
-Y\\
-Z
-\end{bmatrix*}
-=&P_3 P_2 P_1\begin{bmatrix*}[c]
-r \cos f\\
-r \sin f\\
-0
-\end{bmatrix*}\\
-=&r \begin{bmatrix*}[l]
-(\cos \Omega \cos \omega - \sin \Omega \cos I \sin \omega) \cos f -(\cos \Omega \sin \omega + \sin \Omega \cos I \cos \omega) \sin f\\
-(\sin \Omega \cos \omega + \cos \Omega \cos I \sin \omega) \cos f - (\sin \Omega \sin \omega - \cos \Omega \cos I \cos \omega) \sin f\\
-\sin I \sin \omega \cos f + \sin I \cos \omega \sin f
-\end{bmatrix*}\\
-=&r \begin{bmatrix*}[l]
-\cos \Omega (\cos \omega \cos f-\sin \omega \sin f) -\sin\Omega \cos I (\sin \omega \cos f + \cos \omega \sin f)\\
-\sin \Omega (\cos \omega \cos f - \sin \omega \sin f) + \cos\Omega \cos I (\sin \omega \cos f + \cos \omega \sin f) \\
-\sin I (\sin \omega \cos f + \cos \omega \sin f)
-\end{bmatrix*}\\
-=&r \begin{bmatrix*}[l]
-\cos \Omega \cos (\omega + f) - \sin \Omega \cos I \sin(\omega + f)\\
-\sin \Omega \cos (\omega + f) + \cos \Omega \cos I \sin (\omega + f)\\
-\sin I \sin (\omega + f)
-\end{bmatrix*} \numberthis \label{eq:XYZ}
-\end{align*}
-Equation (\ref{eq:XYZ}) agrees with \cite[(2.122)]{ssd}.
+\begin{lemma}[$a=\frac{1}{2}v_\infty^2$]
+\end{lemma}
 
-The values for $\Omega$, $I$, and $\omega$ in the following table were taken from \cite[Page 51]{ssd}, and the remaining columns were calculated by Excel.
-\begin{center}
-	\begin{tabular}{|l|l|l|l|l|}
-		\hline
-		&&	radians&$\cos$&$\sin$\\ \hline
-		$\Omega$&100.535\degree	&1.754666763&	-0.182836128&	0.983143403\\ \hline
-		$I$&1.30537\degree&	0.022783004&	0.999740479&	0.022781034\\ \hline
-		$\omega$&14.7392\degree&	0.257247569&	0.967093913&	0.25441966\\ \hline
-	\end{tabular}
-\end{center}
-
-Substituting in (\ref{eq:Pj})
-
-\begin{align*}
-(P_j)_{1,1} =& \cos \Omega \cos \omega - \sin \Omega \cos I \sin \omega \\
-=& -0.182836128 \times 	0.967093913 - 0.983143403 \times 0.999740479 \times 	0.25441966\\
-=& -0.176819706 - 0.250066096\\
-=& -0.426885803
-\end{align*}
-
-\subsection{Exercise 2.3}
-\gls{gls:impact:parameter}
+\begin{proof}
+	content...
+\end{proof}
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
+Consider the relative motion form of 2 body problem.
+
 \begin{theorem}[Laplace-Runge-Lenz vector]
-	Define:
+	Define the Laplace-Runge-Lenz vector:
 	\begin{align*}
 		\vec{e} \triangleq & -\frac{(\vec{h}\times\vec{v})}{\mathcal{G}(m_1+m_2)}-\vec{\hat{r}} \text{, where:} \numberthis \label{eq:defn:laplace:runge:lenz} \\
 		\vec{h}=& \vec{r} \times \vec{\dot {r}} \\
@@ -473,6 +413,108 @@ Substituting in (\ref{eq:Pj})
 	\end{align*}
 	This establishes claim \ref{thm:2:4:claim3}.
 \end{proof}
+
+\subsection{The Orbit in Space--\cite[Section 2.8]{ssd}}
+
+From  \cite[(2.119) and (2.120)]{ssd}:
+\begin{align*}
+	P_1 =& \begin{pmatrix}
+		\cos \omega & - \sin \omega & 0\\
+		\sin \omega & cos \omega & 0\\
+		0 & 0  & 1
+	\end{pmatrix}
+	\text{, }
+	P_2 = \begin{pmatrix}
+		1 & 0 & 0\\
+		0 & \cos I & - \sin I\\
+		0 & \sin I & \cos I
+	\end{pmatrix}
+	\text{, }
+	P_3 =& \begin{pmatrix}
+		\cos \Omega & - \sin \Omega & 0\\
+		\sin \Omega & cos \Omega & 0\\
+		0 & 0  & 1
+	\end{pmatrix}
+\end{align*}
+$\varpi$
+\begin{align*}
+	P_j \triangleq& P_3 P_2 P_1\\
+	=& P_3 \begin{pmatrix}
+		1 & 0 & 0\\
+		0 & \cos I & - \sin I\\
+		0 & \sin I & cos I
+	\end{pmatrix}
+	\begin{pmatrix}
+		\cos \omega & - \sin \omega & 0\\
+		\sin \omega & cos \omega & 0\\
+		0 & 0  & 1
+	\end{pmatrix} \\
+	=& \begin{pmatrix}
+		\cos \Omega & - \sin \Omega & 0\\
+		\sin \Omega & cos \Omega & 0\\
+		0 & 0  & 1
+	\end{pmatrix}
+	\begin{pmatrix}
+		\cos \omega & -\sin \omega & 0\\
+		\cos I \sin \omega & \cos I \cos \omega & - \sin I\\
+		\sin I \sin \omega & \sin I \cos \omega & cos I
+	\end{pmatrix}\\
+	=&\begin{pmatrix*}[l]
+		\cos \Omega \cos \omega - \sin \Omega \cos I \sin \omega&-\cos \Omega \sin \omega - \sin \Omega \cos I \cos \omega& \sin \Omega \sin I\\
+		\sin \Omega \cos \omega + \cos \Omega \cos I \sin \omega& - \sin \Omega \sin \omega + \cos \Omega \cos I \cos \omega& - \cos \Omega \sin I \\
+		\sin I \sin \omega & \sin I \cos \omega & cos I
+	\end{pmatrix*}\numberthis \label{eq:Pj}
+\end{align*}
+
+\begin{align*}
+	\begin{bmatrix*}[c]
+		X\\
+		Y\\
+		Z
+	\end{bmatrix*}
+	=&P_3 P_2 P_1\begin{bmatrix*}[c]
+		r \cos f\\
+		r \sin f\\
+		0
+	\end{bmatrix*}\\
+	=&r \begin{bmatrix*}[l]
+		(\cos \Omega \cos \omega - \sin \Omega \cos I \sin \omega) \cos f -(\cos \Omega \sin \omega + \sin \Omega \cos I \cos \omega) \sin f\\
+		(\sin \Omega \cos \omega + \cos \Omega \cos I \sin \omega) \cos f - (\sin \Omega \sin \omega - \cos \Omega \cos I \cos \omega) \sin f\\
+		\sin I \sin \omega \cos f + \sin I \cos \omega \sin f
+	\end{bmatrix*}\\
+	=&r \begin{bmatrix*}[l]
+		\cos \Omega (\cos \omega \cos f-\sin \omega \sin f) -\sin\Omega \cos I (\sin \omega \cos f + \cos \omega \sin f)\\
+		\sin \Omega (\cos \omega \cos f - \sin \omega \sin f) + \cos\Omega \cos I (\sin \omega \cos f + \cos \omega \sin f) \\
+		\sin I (\sin \omega \cos f + \cos \omega \sin f)
+	\end{bmatrix*}\\
+	=&r \begin{bmatrix*}[l]
+		\cos \Omega \cos (\omega + f) - \sin \Omega \cos I \sin(\omega + f)\\
+		\sin \Omega \cos (\omega + f) + \cos \Omega \cos I \sin (\omega + f)\\
+		\sin I \sin (\omega + f)
+	\end{bmatrix*} \numberthis \label{eq:XYZ}
+\end{align*}
+Equation (\ref{eq:XYZ}) agrees with \cite[(2.122)]{ssd}.
+
+The values for $\Omega$, $I$, and $\omega$ in the following table were taken from \cite[Page 51]{ssd}, and the remaining columns were calculated by Excel.
+\begin{center}
+	\begin{tabular}{|l|l|l|l|l|}
+		\hline
+		&&	radians&$\cos$&$\sin$\\ \hline
+		$\Omega$ &100.535\degree	&1.754666763&	-0.182836128&	0.983143403\\ \hline
+		$I$&1.30537\degree&	0.022783004&	0.999740479&	0.022781034\\ \hline
+		$\omega$&14.7392\degree&	0.257247569&	0.967093913&	0.25441966\\ \hline
+	\end{tabular}
+\end{center}
+
+Substituting in (\ref{eq:Pj})
+
+\begin{align*}
+	(P_j)_{1,1} =& \cos \Omega \cos \omega - \sin \Omega \cos I \sin \omega \\
+	=& -0.182836128 \times 	0.967093913 - 0.983143403 \times 0.999740479 \times 	0.25441966\\
+	=& -0.176819706 - 0.250066096\\
+	=& -0.426885803
+\end{align*}
+
 
 \section{The Restricted 3 Body Problem}
 
