@@ -26,10 +26,10 @@
 \usepackage[toc,acronym,nonumberlist]{glossaries}
 \usepackage{mathtools}
 \usepackage[nottoc]{tocbibind}\usepackage{thmtools} 
-%\usepackage{tikz}
+\usepackage{tikz}
 \usepackage{url}
 
-%\usetikzlibrary{3d, calc}
+\usetikzlibrary{math,arrows.meta}
 %opening
 \title{Companion to Solar System Dynamics}
 \author{Simon Crase}
@@ -51,6 +51,7 @@
 \maketitle
 \tableofcontents
 \listoftheorems[ignore={case}]
+\listoffigures
 
 \begin{abstract}
 This document contains exercises from \cite{ssd}, and expands derivations of some results.
@@ -314,17 +315,61 @@ Corollary \ref{cor:integral1} gives:
 \subsection{Exercise 2.3: A test particle approaches a planet}
 A test particle approaches a planet of mass $M$ and radius $R$ from infinity with speed $v_\infty$ and an \gls{gls:impact:parameter} $p$. (Note that \cite[Section 2.3]{ssd} uses $p$ to denote the semi-latus rectum, which is not in general equal to the impact parameter.)
 
+\begin{figure}[H]
+	\begin{center}
+		\caption{The impact parameter of a hyperbola}\label{fig:test:particle}
+		\begin{tikzpicture}[
+			>=Stealth,
+			axis/.style={->, thick, black},
+			asymptote/.style={dashed, gray},
+			hyperbola/.style={->,very thick, blue},
+			focus/.style={fill=red, circle, inner sep=5pt},
+			perp/.style={dashed, gray},
+			]
+			
+			% 1. Define parameters and calculate the foci distance (c)
+			\tikzmath{
+				\a = 2;                     % Semi-transverse axis
+				\b = 1.5;                   % Semi-conjugate axis
+				\c = sqrt(\a^2 + \b^2);     % Distance from center to each focus
+				\tmax = 1.4;                % Parameter range for plotting branches
+			}
+			
+			% 2. Draw coordinate axes
+			\draw[axis] (0,0) -- (4.5,0) node[right] {$x$};
+			\draw[axis] (0,-3.5) -- (0,3.5) node[above] {$y$};
+			
+			% 3. Draw asymptotes: y = +/- (b/a)x
+			\draw[asymptote] (0,0) -- (4, {4*\b/\a});
+			\draw[asymptote] (0,0) -- (4, {-4*\b/\a});
+			
+			% 4. Plot the right and left branches using parametric equations:
+			%    x = +/- a * cosh(t), y = b * sinh(t)
+			\draw[hyperbola, domain=\tmax:-\tmax, samples=100, smooth] 
+			plot ({\a*cosh(\x)}, {\b*sinh(\x)});
+			
+			% 5. Plot vertices and calculated foci
+			%		\fill[black] (\a,0) circle (1.5pt) node[below right] {$V_1(\a,0)$};
+			
+			\node[focus, label=above right:{$M$}] at (\c,0) {};
+			
+			\draw[perp] (\c,0) -- ({\c-0.65*\b}, {0.65*\b*\a/\b}) node[midway,above] {p=b};
+			
+		\end{tikzpicture}
+	\end{center}
+\end{figure}
+
 \begin{lemma}[The impact parameter of a hyperbola is equal to the semi-minor axis]
 \end{lemma}
 
 \begin{proof}
 	Without loss of generality, use the major and minor axes as coordinates. Then the hyperbola has the equation:
 	\begin{align*}
-		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{, then the asymptotes have the equation}\\
+		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{, and the asymptotes satisfies}\\
 		y =& \pm \frac{b}{a} x \text{, and the focii are at}\\
 		(\pm c,0)=&(\pm \sqrt{a^2 + b^2})
 	\end{align*}
-	We will consider the asymptote and focus for the positive case in the last two equations.
+	We will consider the positive case in the last two equations.
 	\begin{align*}
 		y =& \frac{b}{a} x \\
 		p^2 =& {\Large \min_x} \bigg[(x-c)^2 + y^2\bigg]\\
@@ -340,7 +385,7 @@ From \cite[(2.28)]{ssd}
 \begin{align*}
 	\frac{1}{2}v^2 - \frac{GM}{r} =& \frac{1}{2}v_\infty^2 \text{, since}\\
 	m_1 =& M\\
-	m_2 \approxeq 0
+	m_2 \approxeq& 0
 \end{align*}
 
 \begin{lemma}[$a=\frac{1}{2}v_\infty^2$]
