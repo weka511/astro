@@ -26,6 +26,7 @@
 \usepackage[toc,acronym,nonumberlist]{glossaries}
 \usepackage{mathtools}
 \usepackage[nottoc]{tocbibind}\usepackage{thmtools} 
+\usepackage[all]{nowidow}
 \usepackage{tikz}
 \usepackage{url}
 
@@ -44,7 +45,11 @@
 
 \newglossaryentry{gls:impact:parameter}{
 	name={impact parameter},
-	description={The perpendicular distance between the path of a projectile and the center of a potential field U(r) created by an object that the projectile is approaching }\cite{enwiki:1313135484}. }
+	description={The perpendicular distance between the path of a projectile and the center of a potential field U(r) created by an object that the projectile is approaching\cite{enwiki:1313135484}. } }
+	
+\newglossaryentry{gls:characteristic:energy}{
+	name={characteristic energy},
+	description={ the characteristic energy ($C_3$) is a measure of the excess specific energy over that required to just barely escape from a massive body. \cite{enwiki:1323378140} }}
 	
 \begin{document}
 
@@ -314,6 +319,10 @@ Corollary \ref{cor:integral1} gives:
 
 \subsection{Exercise 2.3: A test particle approaches a planet}
 A test particle approaches a planet of mass $M$ and radius $R$ from infinity with speed $v_\infty$ and an \gls{gls:impact:parameter} $p$. (Note that \cite[Section 2.3]{ssd} uses $p$ to denote the semi-latus rectum, which is not in general equal to the impact parameter.)
+\begin{enumerate}
+	\item Use the particle's energy and angular momentum with respect to the planet to derive expressions for the semi-major axis and eccentricity of the hyperbolic orbit followed by the test particle, and for the pericentre distance $r_0$.
+	\item Show that the eccentricity may be written $e=1+2\frac{v_{\infty}^2}{v_0^2}$
+\end{enumerate}
 
 \begin{figure}[H]
 	\begin{center}
@@ -359,17 +368,17 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\end{center}
 \end{figure}
 
-\begin{lemma}[The impact parameter of a hyperbola is equal to the semi-minor axis]
+\begin{lemma}[Impact parameter of a hyperbola]The impact parameter of a hyperbola is equal to the semi-minor axis: $p=b$.
 \end{lemma}
 
 \begin{proof}
-	Without loss of generality, use the major and minor axes as coordinates. Then the hyperbola has the equation:
+	Without loss of generality, use the major and minor axes as coordinate axes, so the equation of the hyperbola is:
 	\begin{align*}
-		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{, and the asymptotes satisfies}\\
-		y =& \pm \frac{b}{a} x \text{, and the focii are at}\\
-		(\pm c,0)=&(\pm \sqrt{a^2 + b^2})
+		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{. The the asymptotes are given by}\\
+		y =& \pm \frac{b}{a} x \text{, and the focii are at	$(\pm c,0)$, where}\\
+		c =& \sqrt{a^2 + b^2}
 	\end{align*}
-	We will consider the positive case in the last two equations.
+	In Figure \ref{fig:test:particle}, the mass $M$ is at the focus corresponding to $c>0$; the other branch of the hyperbola, and the other focus, are \emph{virtual}. Consider the asymptote:
 	\begin{align*}
 		y =& \frac{b}{a} x \\
 		p^2 =& {\Large \min_x} \bigg[(x-c)^2 + y^2\bigg]\\
@@ -381,19 +390,62 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\end{align*}
 \end{proof}
 
-From \cite[(2.28)]{ssd}
-\begin{align*}
-	\frac{1}{2}v^2 - \frac{GM}{r} =& \frac{1}{2}v_\infty^2 \text{, since}\\
-	m_1 =& M\\
-	m_2 \approxeq& 0
-\end{align*}
-
-\begin{lemma}[$a=\frac{1}{2}v_\infty^2$]
+\begin{lemma}[Conservation of energy and momentum]
+	\begin{align*}
+		\frac{1}{2} v^2 - \frac{M}{r} =&\frac{1}{2} v_\infty^2 \numberthis \label{eq:hyperbola:conservation:E}\\
+		\ell =& p v_\infty  \numberthis \label{eq:hyperbola:conservation:l}
+	\end{align*}
 \end{lemma}
 
 \begin{proof}
-	content...
+	\begin{enumerate}
+		\item \eqref{eq:hyperbola:conservation:E} follows by letting $r\rightarrow\infty$ in \cite[(2.28)]{ssd}.
+		\item \eqref{eq:hyperbola:conservation:l} TBP
+	\end{enumerate}
 \end{proof}
+
+
+\begin{lemma}[Major axis]
+	\begin{align*}
+		a =& \frac{MG}{v_\infty^2}  
+	\end{align*}
+\end{lemma}
+
+\begin{proof}
+	From \cite[(2.29)]{ssd}
+	\begin{align*}
+		v^2 =& \dot{r}^2 + r^2\dot(f)^2 \text{. Differentiating \cite[(2.20)]{ssd}}\\
+		\dot{r} =& \frac{a(e^2-1) e \sin f \dot{f}}{(1+e\cos f)^2} \\
+		=& \frac{r e \sin f \dot{f}}{1+e\cos f} \\
+		r^2 \dot{f} =& h\text{, from \cite[(2.6)]{ssd}}\\
+		=& n a^2 \sqrt{e^2-1} \text{, from \cite[(2.17)]{ssd}}\\
+		\dot{r} =& \frac{r^2 e \sin f \dot{f}}{a(1-e^2)} \\
+		=& \frac{ n a^2 \sqrt{e^2-1} e \sin f}{a(1-e^2)}\\
+		=& \frac{ n \ a \ e \ \sin f}{\sqrt{e^2-1}}\\
+		r \dot{f} =& \frac{na}{\sqrt{e^2-1}}(1+e\cos f)
+	\end{align*}
+
+	\begin{align*}
+		v^2 =& \frac{n^2a^2e^2\sin^2 f}{e^2-1} + \frac{n^2a^2(1+e \cos f)^2}{e^2-1}\\
+		=& \frac{n^2a^2}{e^2-1}\big[e^2 \sin^2 f+1 +2e \cos f + e^2\cos^2 f\big]
+	\end{align*}
+		\begin{align*}
+		e \cos f =& \frac{a(e^2-1)}{r}-1\\
+		v^2 =& \frac{n^2a^2}{e^2-1}\big[e^2  +1 +2 \big(\frac{a(e^2-1)}{r}-1\big) \big]\\
+		=& \frac{n^2a^2}{e^2-1} \big[\frac{2a(e^2-1)}{r} + e^2-1\big]\\
+		=& n^2a^3\big[\frac{2}{r} + \frac{1}{a}\big]\\
+		=& MG \big[\frac{2}{r} + \frac{1}{a}\big] \text{. Now let $r->\infty$}\\
+		v_\infty^2 =& \frac{MG}{a}\\
+		a =& \frac{MG}{v_\infty^2}  
+	\end{align*}
+\end{proof}
+
+\begin{align*}
+	e =& \sqrt{1 + \frac{b^2}{a^2}}\\
+	=& \sqrt{1+\frac{p^2}{\big(\frac{MG}{v_\infty^2}\big)^2}}\\
+	=& \sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}
+\end{align*}
+
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
 Consider the relative motion form of 2 body problem.
