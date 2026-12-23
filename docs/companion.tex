@@ -414,36 +414,49 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 \begin{proof}
 	From \cite[(2.29)]{ssd}
 	\begin{align*}
-		v^2 =& \dot{r}^2 + r^2\dot(f)^2 \text{. Differentiating \cite[(2.20)]{ssd}}\\
+		v^2 =& \dot{r}^2 + r^2\dot(f)^2 \numberthis \label{eq:major:axis:v}
+	\end{align*}
+	From \cite[(2.20)]{ssd}
+	\begin{align*}
+		r =& \frac{a(e^2-1)}{1+e\cos f} \numberthis \label{eq:major:axis:r}
+	\end{align*}
+	Differentiating \eqref{eq:major:axis:r}:
+	\begin{align*}
 		\dot{r} =& \frac{a(e^2-1) e \sin f \dot{f}}{(1+e\cos f)^2} \\
-		=& \frac{r e \sin f \dot{f}}{1+e\cos f} \\
+		=& \frac{r e \sin f \dot{f}}{1+e\cos f} \numberthis \label{eq:major:axis:rdot}\\
 		r^2 \dot{f} =& h\text{, from \cite[(2.6)]{ssd}}\\
 		=& n a^2 \sqrt{e^2-1} \text{, from \cite[(2.17)]{ssd}}\\
 		\dot{r} =& \frac{r^2 e \sin f \dot{f}}{a(1-e^2)} \\
 		=& \frac{ n a^2 \sqrt{e^2-1} e \sin f}{a(1-e^2)}\\
 		=& \frac{ n \ a \ e \ \sin f}{\sqrt{e^2-1}}\\
-		r \dot{f} =& \frac{na}{\sqrt{e^2-1}}(1+e\cos f)
+		r \dot{f} =& \frac{na}{\sqrt{e^2-1}}(1+e\cos f) \numberthis \label{eq:major:axis:fdot}
 	\end{align*}
-
+	Substituting \eqref{eq:major:axis:rdot} and \eqref{eq:major:axis:fdot} in \eqref{eq:major:axis:v} gives:
 	\begin{align*}
 		v^2 =& \frac{n^2a^2e^2\sin^2 f}{e^2-1} + \frac{n^2a^2(1+e \cos f)^2}{e^2-1}\\
-		=& \frac{n^2a^2}{e^2-1}\big[e^2 \sin^2 f+1 +2e \cos f + e^2\cos^2 f\big]
+		=& \frac{n^2a^2}{e^2-1}\big[e^2 \sin^2 f+1 +2e \cos f + e^2\cos^2 f\big] \numberthis \label{eq:major:axis:v2:penultimate}
 	\end{align*}
-		\begin{align*}
-		e \cos f =& \frac{a(e^2-1)}{r}-1\\
+	From \eqref{eq:major:axis:r}:
+	\begin{align*}
+		e \cos f =& \frac{a(e^2-1)}{r}-1 \text{, so \eqref{eq:major:axis:v2:penultimate} becomes:}\\
 		v^2 =& \frac{n^2a^2}{e^2-1}\big[e^2  +1 +2 \big(\frac{a(e^2-1)}{r}-1\big) \big]\\
 		=& \frac{n^2a^2}{e^2-1} \big[\frac{2a(e^2-1)}{r} + e^2-1\big]\\
 		=& n^2a^3\big[\frac{2}{r} + \frac{1}{a}\big]\\
-		=& MG \big[\frac{2}{r} + \frac{1}{a}\big] \text{. Now let $r->\infty$}\\
-		v_\infty^2 =& \frac{MG}{a}\\
+		=& MG \big[\frac{2}{r} + \frac{1}{a}\big] \numberthis \label{eq:major:axis:v2}\\
+		\end{align*}
+		Now let $r->\infty$
+		\begin{align*}
+		v_\infty^2 =& \frac{MG}{a} \text{, or}\\
 		a =& \frac{MG}{v_\infty^2}  
 	\end{align*}
 \end{proof}
-
+The eccentricity of the orbit and the pericentre distance, $r_0$, are given by:
 \begin{align*}
 	e =& \sqrt{1 + \frac{b^2}{a^2}}\\
 	=& \sqrt{1+\frac{p^2}{\big(\frac{MG}{v_\infty^2}\big)^2}}\\
-	=& \sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}
+	=& \sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}\\
+	r_0 =& a(e-1)\\
+	=& \frac{MG}{v_\infty^2}\big(\sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}-1\big)
 \end{align*}
 
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
