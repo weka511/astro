@@ -27,6 +27,8 @@ from logging import basicConfig,getLogger,INFO,FileHandler,StreamHandler,Formatt
 from pathlib import Path
 from time import strftime,time
 import numpy as np
+from matplotlib.pyplot import figure, show
+from matplotlib import rcParams
 from orbital import get_eccentric_anomaly, get_true_anomaly
 
 __version__ = '1.0'
@@ -37,8 +39,11 @@ def parse_args():
     Parse command line arguments
     '''
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--figs', default='./figs', help=f'Path to plots')
     parser.add_argument('--logs',default='./logs', help=f'Path to log files')
+    parser.add_argument('--show',default=False,action='store_true',help='Used to display figure')
     return parser.parse_args()
+
 
 
 class Logger: 
@@ -65,20 +70,14 @@ class Logger:
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
 
-def main():
+def get_position_craft(a=3.137,e=0.690,varpi=np.radians(82.2),M_322_prior=np.radians(45.7)):
     '''
-    Show how much of unilluminated side of Jupiter was observable
-    '''
-
-    start  = time()
-    args = parse_args()
-    Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
-    # Orbit of spacecraft
-    a = 3.137
-    e = 0.690
-    varpi = np.radians(82.2)
-    M_322_prior = np.radians(45.7)   # mean anomaly 322 days prior to impact
-    
+     Orbit of spacecraft
+         a
+         e
+         varpi
+         M_322_prior mean anomaly 322 days prior to impact
+    '''        
     T = np.sqrt(a**3)       # Period in years
     n = 2*np.pi/T           # Mean motion (2.25)
     M = M_322_prior + n * 322/365 #Mean anomaly at time of impact
@@ -92,10 +91,51 @@ def main():
     Logger.instance.info(f' true anomaly= {f:4f} radians, {np.rad2deg(f):2f} degrees')
     Logger.instance.info(f' radial distance from sun = {r:4f} au.')
     Logger.instance.info(f' true longitude = {theta:4f} radians, {np.rad2deg(theta):2f} degrees')
+    return r, theta
+        
+def get_position_jupiter():
+    r0 = 5.417
+    theta0 = np.deg2rad(225.4)
+    return r0,theta0
+
+def get_cartesian(r,theta):
+    x = r * np.cos(theta)
+    y = r * np.sin(theta)
+    return x,y
+        
+def main():
+    '''
+    Calculate eccentric anomaly, true anomaly, radial distance from sun, and true longitude 
+    at the time of impact.
+    Establish how much of unilluminated side of Jupiter was observable
+    '''
+    rcParams['text.usetex'] = True
+    start  = time()
+    args = parse_args()
+    Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
+    
+    r, theta = get_position_craft()
+    x,y = get_cartesian(r,theta)
+    
+    r0, theta0 = get_position_jupiter()
+    x0,y0 = get_cartesian(r0,theta0)
+    
+    fig = figure(figsize=(12,12))
+    fig.suptitle(Path(__file__).stem)
+    ax1 = fig.add_subplot(1,1,1)
+    ax1.scatter(0,0,marker=r'$\odot$',label='Sol')
+    ax1.scatter(x,y,label='Galileo')
+    ax1.scatter(x0,y0,label=r'Jupiter',s=100)
+    ax1.legend()
+    fig.tight_layout(h_pad=2)
+    fig.savefig(Path(args.figs)/Path(__file__).stem)  
+    
     elapsed = time() - start
     minutes = int(elapsed/60)
     seconds = elapsed - 60*minutes
     print (f'Elapsed Time {minutes} m {seconds:.2f} s')
+    if args.show:
+        show()
 
     
 if __name__ == '__main__':
