@@ -64,7 +64,7 @@ class Logger:
         add_handler(FileHandler(path_name),Logger.instance,level=DEBUG)
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
-    
+
 def main():
     '''
     Show how much of unilluminated side of Jupiter was observable
@@ -84,12 +84,19 @@ def main():
     M = M_322_prior + n * 322/365 #Mean anomaly at time of impact
     E = get_eccentric_anomaly(e=e,M=M)
     f = get_true_anomaly(e=e,E=E)
+    r = a*(1-e**2)/(1 + e*np.cos(f))
+    theta = f + varpi
+    Logger.instance.info('At time of impact')
+    Logger.instance.info(f' Mean anomaly = {M:4f} radians, {np.rad2deg(M):2f} degrees')
+    Logger.instance.info(f' Eccentric anomaly = {E:4f} radians, {np.rad2deg(E):2f} degrees')
+    Logger.instance.info(f' true anomaly= {f:4f} radians, {np.rad2deg(f):2f} degrees')
+    Logger.instance.info(f' radial distance from sun = {r:4f} au.')
+    Logger.instance.info(f' true longitude = {theta:4f} radians, {np.rad2deg(theta):2f} degrees')
     elapsed = time() - start
     minutes = int(elapsed/60)
     seconds = elapsed - 60*minutes
     print (f'Elapsed Time {minutes} m {seconds:.2f} s')
-    if args.show:
-        show()
+
     
 if __name__ == '__main__':
     try:
