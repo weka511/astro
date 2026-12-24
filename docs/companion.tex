@@ -326,7 +326,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 
 \begin{figure}[H]
 	\begin{center}
-		\caption{The impact parameter of a hyperbola}\label{fig:test:particle}
+		\caption[The impact parameter of a hyperbola]{The impact parameter of a hyperbola is the minimum distance from the focus to an asymptote.}\label{fig:test:particle}
 		\begin{tikzpicture}[
 			>=Stealth,
 			axis/.style={->, thick, black},
@@ -374,7 +374,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 \begin{proof}
 	Without loss of generality, use the major and minor axes as coordinate axes, so the equation of the hyperbola is:
 	\begin{align*}
-		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{. The the asymptotes are given by}\\
+		\frac{x^2}{a^2} - \frac{y^2}{b^2} =& 1 \text{. The asymptotes are given by}\\
 		y =& \pm \frac{b}{a} x \text{, and the focii are at	$(\pm c,0)$, where}\\
 		c =& \sqrt{a^2 + b^2}
 	\end{align*}
@@ -386,7 +386,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 		=& {\Large \min_x} \bigg[(1+\frac{b^2}{a^2})x^2 - 2cx\bigg] + c^2\\
 		=& {\Large \min_x}\bigg[\frac{c^2}{a^2}x^2 - 2cx\bigg] + c^2\\
 		=& {\Large \min_x} \frac{c^2}{a^2} \bigg[x^2 - 2\frac{a^2}{c}x + \frac{a^4}{c^2}\bigg] +  c^2 - a^2\\
-		=& \cancel{a^2} + b^2 - \cancel{a^2}
+		=& \underbrace{0}_\text{$min_x$} + \underbrace{\cancel{a^2} + b^2}_\textit{$c^2$} - \cancel{a^2}
 	\end{align*}
 \end{proof}
 
@@ -405,7 +405,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 \end{proof}
 
 
-\begin{lemma}[Major axis]
+\begin{lemma}[Major axis as a function of $v_\infty$]For a hyperbolic orbit,
 	\begin{align*}
 		a =& \frac{MG}{v_\infty^2}  
 	\end{align*}
@@ -416,7 +416,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\begin{align*}
 		v^2 =& \dot{r}^2 + r^2\dot(f)^2 \numberthis \label{eq:major:axis:v}
 	\end{align*}
-	From \cite[(2.20)]{ssd}
+	From the hyperbolic case of \cite[(2.20)]{ssd}
 	\begin{align*}
 		r =& \frac{a(e^2-1)}{1+e\cos f} \numberthis \label{eq:major:axis:r}
 	\end{align*}
@@ -450,7 +450,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 		a =& \frac{MG}{v_\infty^2}  
 	\end{align*}
 \end{proof}
-The eccentricity of the orbit and the pericentre distance, $r_0$, are given by:
+The eccentricity of the orbit, $e$, and the pericentre distance, $r_0$, are given by:
 \begin{align*}
 	e =& \sqrt{1 + \frac{b^2}{a^2}}\\
 	=& \sqrt{1+\frac{p^2}{\big(\frac{MG}{v_\infty^2}\big)^2}}\\
@@ -459,6 +459,15 @@ The eccentricity of the orbit and the pericentre distance, $r_0$, are given by:
 	=& \frac{MG}{v_\infty^2}\big(\sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}-1\big)
 \end{align*}
 
+\begin{lemma}
+	\begin{align*}
+		e =& \sqrt{1+2\frac{v_\infty^2}{v_0^2}}
+	\end{align*}
+\end{lemma}
+From \cite{enwiki:1390997521}
+\begin{align*}
+	v_0^2 =& \frac{2GM}{r0}
+\end{align*}
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
 Consider the relative motion form of 2 body problem.
