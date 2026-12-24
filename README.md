@@ -16,7 +16,7 @@
 -||ratios.py|Functions and classes to support exercises from Section 1.7
 2|||**The Two Body Problem**
 2.4|2.2|ex_2_2.py|Determine average times or orbital conjunction between Earth & Mars. Show that the minimum distance varies by factor of almost 2. Determine orbital motions over the period 1982-2002. 
--|2.5|ex_2_5.py|In July 1994 the Galileo spacecraft, on its way to Jupiter, observed the fragments of Comet Shoemaker-Levy 9 impacting the planet.
+-|2.5|ex_2_5.py|In July 1994 the Galileo spacecraft, on its way to Jupiter, observed the fragments of Comet Shoemaker-Levy 9 impacting the planet. Calculate eccentric anomaly, true anomaly, radial distance from sun, and true longitude. Establish how much of unilluminated side of Jupiter was observable at the time of impact
 -||orbital.py|Orbital calculations to support Exercise 2.2
 3|||**The Restricted Three Body Problem**
 3.2||restricted.py|Integrate equations (3.16) & (3.17) for particle near Lagrange Point L4
