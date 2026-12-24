@@ -264,9 +264,9 @@ def is_minimum(a,b,c):
     Verify that value is a minimum, i.e. a > b < c
 
     Parameters:
-       a
-       b
-       c
+       a     One limit
+       b     Value to be tested
+       c     Other limit
 
     Returns: 
         True iff b is less than both a and c
@@ -277,8 +277,18 @@ def is_minimum(a,b,c):
 def get_distance(x0,y0,z0,x1,y1,z1):
     '''
     Get Euclidean distance between two points
+    
+    Params:
+        x0
+        y0
+        z0
+        x1
+        y1
+        z1
     '''
-    return np.sqrt((x0-x1)*(x0-x1) + (y0-y1)*(y0-y1) + (z0-z1)*(z0-z1))
+    P0 = np.array([x0,y0,z0])
+    P1 = np.array([x1,y1,z1])
+    return np.linalg.norm(P0-P1)
 
   
        
