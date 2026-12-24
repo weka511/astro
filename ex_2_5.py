@@ -15,16 +15,19 @@
 #  You should have received a copy of the GNU General Public License
 #  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-'''Exercise 2.5 Comet Shoemaker-Levy 7'''
+'''
+   Exercise 2.5 
+   In July 1994 the Galileo spacecraft, on its way to Jupiter, observed the 
+   fragments of Comet Shoemaker-Levy 9 impacting the planet
+'''
 
 from argparse import ArgumentParser
 from csv import reader
 from logging import basicConfig,getLogger,INFO,FileHandler,StreamHandler,Formatter,DEBUG
 from pathlib import Path
 from time import strftime,time
-from matplotlib.pyplot import figure, show
-from matplotlib import rcParams
 import numpy as np
+from orbital import get_eccentric_anomaly, get_true_anomaly
 
 __version__ = '1.0'
 __author__ = 'Simon Crase'
@@ -34,9 +37,7 @@ def parse_args():
     Parse command line arguments
     '''
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--figs', default='./figs', help=f'Path to plots')
     parser.add_argument('--logs',default='./logs', help=f'Path to log files')
-    parser.add_argument('--show',default=False,action='store_true',help='Used to display figure')
     return parser.parse_args()
 
 
@@ -66,18 +67,23 @@ class Logger:
     
 def main():
     '''
-    Do whatever...
+    Show how much of unilluminated side of Jupiter was observable
     '''
-    rcParams['text.usetex'] = True
+
     start  = time()
     args = parse_args()
     Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
-    fig = figure(figsize=(12,12))
-    fig.suptitle(Path(__file__).stem)
-    ax1 = fig.add_subplot(1,1,1)
-    ...
-    fig.tight_layout(h_pad=2)
-    fig.savefig(Path(args.figs)/Path(__file__).stem)    
+    # Orbit of spacecraft
+    a = 3.137
+    e = 0.690
+    varpi = np.radians(82.2)
+    M_322_prior = np.radians(45.7)   # mean anomaly 322 days prior to impact
+    
+    T = np.sqrt(a**3)       # Period in years
+    n = 2*np.pi/T           # Mean motion (2.25)
+    M = M_322_prior + n * 322/365 #Mean anomaly at time of impact
+    E = get_eccentric_anomaly(e=e,M=M)
+    f = get_true_anomaly(e=e,E=E)
     elapsed = time() - start
     minutes = int(elapsed/60)
     seconds = elapsed - 60*minutes
