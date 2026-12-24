@@ -133,7 +133,7 @@ def get_longitude_of_perihelion(T=0,varpi0=14.75385,varpi_dot=839.93):
     '''
     return np.radians(varpi0 + varpi_dot * T / 3600)
 
-def get_true_anomaly(E,e,N=1000,atol=1e-12):
+def get_true_anomaly(e=0,E=0,N=1000,atol=1e-12):
     '''
     Solve equation 2.43 by the Newton-Raphson method to estimate f.
 
