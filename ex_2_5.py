@@ -130,6 +130,7 @@ def main():
     args = parse_args()
     Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
     
+    delta = 0.5    # Used to set end of terminator
     r, theta = get_position_craft()
     x1,y1 = get_cartesian(r,theta)
     
@@ -138,20 +139,30 @@ def main():
     
     theta_galileo = get_angle(x1,y1,x0,y0)
     theta_jupiter = get_angle(x0,y0,0,0,text='Sun Jupiter')
+    # The area of the illuminated portion is the angle between normal (Sun/Jupiter)
+    # and Jupiter Galileo
     galileo_unilluminated = np.pi - abs(theta_galileo -theta_jupiter)
     Logger.instance.info(f'Fraction of unilluminated side that is visible from Galileo {galileo_unilluminated/np.pi}')
     
-    fig = figure(figsize=(12,12))
+    fig = figure(figsize=(8,8))
     fig.suptitle(Path(__file__).stem)
     ax1 = fig.add_subplot(1,1,1,adjustable='box',aspect=1.0)
     ax1.scatter(0,0,marker=r'$\odot$',label='Sol')
-    ax1.scatter(x1,y1,label='Galileo')
-    ax1.scatter(x0,y0,label=r'Jupiter',s=100)
-    ax1.plot([0,x0],[0,y0])
-    ax1.plot([x0,x1],[y0,y1])
-    delta = 0.5
+    ax1.scatter(x1,y1,label='Galileo',marker='D')
+    ax1.scatter(x0,y0,label=r'Jupiter',s=100,marker='*')
+    ax1.plot([0,x0],[0,y0],
+             label='Jupiter relative to Sol',
+             linestyle=':',
+             c='xkcd:gray')
+    ax1.plot([x0,x1],[y0,y1],
+             label='Galileo relative to Jupiter',
+             linestyle='-.',
+             c='xkcd:gray')
     terminator = lambda x: y0 - (x0/y0)*(x-x0)
-    ax1.plot([x0-delta,x0+delta],[terminator(x0-delta),terminator(x0+delta)],label='Terminator',linestyle='--')
+    ax1.plot([x0-delta,x0+delta],[terminator(x0-delta),terminator(x0+delta)],
+             label='Terminator',
+             linestyle='--',
+             c='xkcd:gray')
     ax1.legend()
     _,xmax = ax1.get_xlim()
     _,ymax = ax1.get_ylim()
