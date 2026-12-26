@@ -28,7 +28,6 @@ from pathlib import Path
 from time import strftime,time
 import numpy as np
 from matplotlib.pyplot import figure, show
-from matplotlib import rcParams
 from orbital import get_eccentric_anomaly, get_true_anomaly
 
 __version__ = '1.0'
@@ -127,7 +126,6 @@ def main():
     at the time of impact.
     Establish how much of unilluminated side of Jupiter was observable
     '''
-    rcParams['text.usetex'] = True
     start  = time()
     args = parse_args()
     Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
@@ -159,7 +157,7 @@ def main():
     _,ymax = ax1.get_ylim()
     ax1.set_xlim(x0-delta,xmax)
     ax1.set_ylim(terminator(x0+delta),ymax)
-    ax1.set_title(f'Fraction of unilluminated side that is visible from Galileo {100*galileo_unilluminated/np.pi:.0f}\%')
+    ax1.set_title(f'Fraction of unilluminated side that is visible from Galileo {galileo_unilluminated/np.pi:.0%}')
     
     fig.tight_layout(h_pad=2,pad=5)
     fig.savefig(Path(args.figs)/Path(__file__).stem)  
