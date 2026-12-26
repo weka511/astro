@@ -16,8 +16,8 @@
 # along with this software.  If not, see <http://www.gnu.org/licenses/>
 
 '''
-Orbital calculations to support ex_2_2.py, based on
-Murray and Dermott, Solar System Dynamics, Exercise 2.2
+Orbital calculations to support exercises, based on
+Murray and Dermott, Solar System Dynamics, Sections 2.3, 2.4, and 2.8
 '''
 from unittest import TestCase,main
 import numpy as np
@@ -60,15 +60,14 @@ def rotate3D(omega=0,I=0,Omega=0):
                      np.matmul(create_P2(I), 
                                create_P1(omega)))
 
-
 def get_XYZ(omega=0,I=0,Omega=0,f=0,r=1):
     '''
     Calculate position of particle in 3D: MD 2.122
 
     Parameters:
-        omega  Argument of pericentre
-        I      Inclination       
-        Omega  Longitude of ascending node
+        omega  Argument of pericentre (radians)
+        I      Inclination (radians)
+        Omega  Longitude of ascending node (radians)
         f      True anomaly
         r      radius
     '''
@@ -106,7 +105,7 @@ def get_eccentricity(T=0,e0=0.04839266,e_dot=-12280/1e8):
     Parameters:
         T        Number of Julian centuries since start of epoch
         e0       Eccentricity at t=0
-        e_dot
+        e_dot    Time derivative of Eccentricity at t=0
     '''
     return e0 + e_dot * T
 
@@ -164,13 +163,13 @@ def get_xy(T=0,lambdaT=0,e=0.0484007,a=5.20332,varpi = 14.7392):
         a          Semi-major axis
         var        longitude of perihelion in radians
     '''
-    M = lambdaT - varpi #MD: paragraph before 2.123
+    M = lambdaT - varpi # Murray and Dermott: paragraph before 2.123
     E = get_eccentric_anomaly(e=e,M=M)
     return a * (np.cos(E) - e),a * np.sqrt(1 - e*e)*np.sin(E)
 
 def get_eccentric_anomaly(e=0,M=0,rel_tol=1e-7, abs_tol=1e-9,N=10000,k=0.85):
     '''
-    Calculate eccentric anomaly by solving kepler's equation - 2.52
+    Calculate eccentric anomaly by solving Kepler's equation - 2.52
 
     Parameters:
         e          Eccentricty of orbit
@@ -227,13 +226,11 @@ def create_orbit(planet,
     '''
     a = planet['a']
     e = planet['e']
-    I = planet['I']
+    I = planet['I'] if not is2D else 0
     varpi = planet['varpi']
     Omega = planet['Omega']
     lambda0 = planet['lambda0']
  
-    if is2D: 
-        I = 0
     Xs = []
     Ys = []
     Zs = []
@@ -279,12 +276,12 @@ def get_distance(x0,y0,z0,x1,y1,z1):
     Get Euclidean distance between two points
     
     Params:
-        x0
-        y0
-        z0
-        x1
-        y1
-        z1
+        x0    X coordinate of one point
+        y0    Y coordinate of one point
+        z0    Z coordinate of one point
+        x1    X coordinate of the other point
+        y1    Y coordinate of the other point
+        z1    Z coordinate of the other point
     '''
     P0 = np.array([x0,y0,z0])
     P1 = np.array([x1,y1,z1])
