@@ -27,6 +27,8 @@ from time import strftime,time
 from matplotlib.pyplot import figure, show
 from matplotlib import rcParams
 import numpy as np
+from orbital import get_eccentric_anomaly, get_true_anomaly
+from julian import Calendar
 
 __version__ = '1.0'
 __author__ = 'Simon Crase'
@@ -65,7 +67,13 @@ class Logger:
         add_handler(FileHandler(path_name),Logger.instance,level=DEBUG)
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
-    
+ 
+def get_position_earth(a=1,e=0.0167,varpi=np.radians(102.996),T=48799.375):
+    pass
+
+def get_position_comet(a=26.35441,e=0.96362,I=np.radians(113.405),omega=np.radians(152.979),Omega=np.radians(139.430)):
+    pass
+
 def main():
     '''
     Do whatever...
@@ -74,6 +82,13 @@ def main():
     start  = time()
     args = parse_args()
     Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
+    T0 = Calendar.get_julian_date(1993,1,4,3)
+    T1 = Calendar.get_julian_date(2126,8,14,12)
+    DT_earth = T1 - T0
+    assert DT_earth == 48799.375
+    T2 = Calendar.get_julian_date(1992,12,12,21+23/60)
+    DT_comet = T1 - T2
+    np.testing.assert_allclose(DT_comet,48821.609)
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
     ax1 = fig.add_subplot(1,1,1)
