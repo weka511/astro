@@ -16,7 +16,7 @@
 #  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 '''
-Exercise 2.6. Calculate separation between Comet P/Swift-Tuttle and Earth on 14 August 2026.
+Exercise 2.6. Calculate separation between Comet P/Swift-Tuttle and Earth on 14 August 2126.
 '''
 
 from argparse import ArgumentParser
@@ -27,7 +27,7 @@ from time import strftime,time
 from matplotlib.pyplot import figure, show
 from matplotlib import rcParams
 import numpy as np
-from orbital import get_eccentric_anomaly, get_true_anomaly
+from orbital import get_eccentric_anomaly, get_true_anomaly, rotate3D
 from julian import Calendar
 
 __version__ = '1.0'
@@ -68,15 +68,30 @@ class Logger:
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
  
-def get_position_earth(a=1,e=0.0167,varpi=np.radians(102.996),T=48799.375):
-    pass
+def get_position_earth(deltaT,a=1,e=0.0167,varpi=np.radians(102.996)):
+    T = np.sqrt(a**3)       # Period in years
+    n = 2*np.pi/T           # Mean motion (2.25)    
+    M = 0 + n * deltaT/365  # Mean anomaly at time deltaT
+    E = get_eccentric_anomaly(e=e,M=M)
+    f = get_true_anomaly(e=e,E=E)
+    r = a*(1-e**2)/(1 + e*np.cos(f))
+    return r*np.array([np.cos(f),np.sin(f),0])
 
-def get_position_comet(a=26.35441,e=0.96362,I=np.radians(113.405),omega=np.radians(152.979),Omega=np.radians(139.430)):
-    pass
+def get_position_comet(deltaT,a=26.35441,e=0.96362,I=np.radians(113.405),omega=np.radians(152.979),Omega=np.radians(139.430)):
+    T = np.sqrt(a**3)       # Period in years
+    n = 2*np.pi/T           # Mean motion (2.25)    
+    M = 0 + n * deltaT/365  # Mean anomaly at time deltaT
+    E = get_eccentric_anomaly(e=e,M=M)
+    f = get_true_anomaly(e=e,E=E)
+    r = a*(1-e**2)/(1 + e*np.cos(f))
+    xyz = r*np.array([np.cos(f),np.sin(f),0])
+    Rotation = rotate3D(omega=omega,I=I,Omega=Omega)
+    return np.matmul(Rotation,xyz)
 
 def main():
     '''
-    Do whatever...
+    Calculate position of Earth and Comet P/Swift-Tuttle on 14 August 2126,
+    and, henece, calculate their separation.
     '''
     rcParams['text.usetex'] = True
     start  = time()
@@ -89,6 +104,9 @@ def main():
     T2 = Calendar.get_julian_date(1992,12,12,21+23/60)
     DT_comet = T1 - T2
     np.testing.assert_allclose(DT_comet,48821.609)
+    xyz0 = get_position_earth(DT_earth)
+    xyz1 = get_position_comet(DT_comet)
+    
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
     ax1 = fig.add_subplot(1,1,1)
