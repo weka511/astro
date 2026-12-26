@@ -44,8 +44,6 @@ def parse_args():
     parser.add_argument('--show',default=False,action='store_true',help='Used to display figure')
     return parser.parse_args()
 
-
-
 class Logger: 
     '''
     Singleton Logger
@@ -93,16 +91,36 @@ def get_position_craft(a=3.137,e=0.690,varpi=np.radians(82.2),M_322_prior=np.rad
     Logger.instance.info(f' true longitude = {theta:4f} radians, {np.rad2deg(theta):2f} degrees')
     return r, theta
         
-def get_position_jupiter():
-    r0 = 5.417
-    theta0 = np.deg2rad(225.4)
+def get_position_jupiter(r0 = 5.417,theta0 = np.deg2rad(225.4)):
+    '''
+    Used to locate Jupiter
+    '''
     return r0,theta0
 
 def get_cartesian(r,theta):
-    x = r * np.cos(theta)
-    y = r * np.sin(theta)
-    return x,y
+    '''
+    Determine x and y coordinates for display
+    '''
+    return r*np.cos(theta),r*np.sin(theta)
+
+def get_angle(x1,y1,x0,y0,text='Jupiter to Galileo'):
+    '''
+    Determine angle of line joining 2 points
+    
+    Parameters:
+        x1
+        y1
+        x0
+        y0
+        text
         
+    Returns:
+       Angle between line (from x0,y0) to (x1,y1) and x-axis, in radians
+    '''
+    theta = np.atan2(y1-y0,x1-x0)
+    Logger.instance.info(f' {text} = {theta} radians')
+    return theta
+    
 def main():
     '''
     Calculate eccentric anomaly, true anomaly, radial distance from sun, and true longitude 
@@ -115,19 +133,35 @@ def main():
     Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
     
     r, theta = get_position_craft()
-    x,y = get_cartesian(r,theta)
+    x1,y1 = get_cartesian(r,theta)
     
     r0, theta0 = get_position_jupiter()
     x0,y0 = get_cartesian(r0,theta0)
     
+    theta_galileo = get_angle(x1,y1,x0,y0)
+    theta_jupiter = get_angle(x0,y0,0,0,text='Sun Jupiter')
+    galileo_unilluminated = np.pi - abs(theta_galileo -theta_jupiter)
+    Logger.instance.info(f'Fraction of unilluminated side that is visible from Galileo {galileo_unilluminated/np.pi}')
+    
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
-    ax1 = fig.add_subplot(1,1,1)
+    ax1 = fig.add_subplot(1,1,1,adjustable='box',aspect=1.0)
     ax1.scatter(0,0,marker=r'$\odot$',label='Sol')
-    ax1.scatter(x,y,label='Galileo')
+    ax1.scatter(x1,y1,label='Galileo')
     ax1.scatter(x0,y0,label=r'Jupiter',s=100)
+    ax1.plot([0,x0],[0,y0])
+    ax1.plot([x0,x1],[y0,y1])
+    delta = 0.5
+    terminator = lambda x: y0 - (x0/y0)*(x-x0)
+    ax1.plot([x0-delta,x0+delta],[terminator(x0-delta),terminator(x0+delta)],label='Terminator',linestyle='--')
     ax1.legend()
-    fig.tight_layout(h_pad=2)
+    _,xmax = ax1.get_xlim()
+    _,ymax = ax1.get_ylim()
+    ax1.set_xlim(x0-delta,xmax)
+    ax1.set_ylim(terminator(x0+delta),ymax)
+    ax1.set_title(f'Fraction of unilluminated side that is visible from Galileo {100*galileo_unilluminated/np.pi:.0f}\%')
+    
+    fig.tight_layout(h_pad=2,pad=5)
     fig.savefig(Path(args.figs)/Path(__file__).stem)  
     
     elapsed = time() - start
