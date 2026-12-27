@@ -71,16 +71,16 @@ def get_XYZ(omega=0,I=0,Omega=0,f=0,r=1):
         f      True anomaly
         r      radius
     '''
-    cos_Omega = np.cos(Omega)
-    sin_Omega = np.sin(Omega)
-    cos_I = np.cos(I)
-    sin_I = np.sin(I)
-    cos_omega_f = np.cos(omega + f)
-    sin_omega_f = np.sin(omega + f)
+    #cos_Omega = np.cos(Omega)
+    #sin_Omega = np.sin(Omega)
+    #cos_I = np.cos(I)
+    #sin_I = np.sin(I)
+    #cos_omega_f = np.cos(omega + f)
+    #sin_omega_f = np.sin(omega + f)
     return r*np.array([
-                    cos_Omega*cos_omega_f - sin_Omega*sin_omega_f*cos_I,
-                    sin_Omega*cos_omega_f + cos_Omega*sin_omega_f*cos_I,
-                    sin_omega_f*sin_I
+                    np.cos(Omega)*np.cos(omega + f) - np.sin(Omega)*np.sin(omega + f)*np.cos(I),
+                    np.sin(Omega)*np.cos(omega + f) + np.cos(Omega)*np.sin(omega + f)*np.cos(I),
+                    np.sin(omega + f)*np.sin(I)
     ])
 
 
