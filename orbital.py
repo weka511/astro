@@ -28,8 +28,8 @@ __author__ = 'Simon Crase'
 
 
 class Constants:
-    DAYS_PER_MEAN_SIDEREAL_YEAR = 365.25#636
-
+    DAYS_PER_CENTURY = 36525
+    
 def rotate3D(omega=0,I=0,Omega=0):
     '''
     Rotate coordinates in 3D: MS 2.119, 2.120, & 2.121
@@ -204,7 +204,7 @@ def generate_times(From=0,To=10,Incr=1,Epoch=2451545.0):
     '''
     t = From
     while t < To + Incr:
-        yield t,(t - Epoch)/36525
+        yield t,(t - Epoch)/Constants.DAYS_PER_CENTURY
         t += Incr
 
 
@@ -290,10 +290,16 @@ def get_distance(x0,y0,z0,x1,y1,z1):
     P1 = np.array([x1,y1,z1])
     return np.linalg.norm(P0-P1)
 
-  
+def get_mean_anomaly(deltaT,n,offset=0):
+    '''
+    Calculate mean anomaly at specified time
+    '''
+    return offset + n * deltaT/(Constants.DAYS_PER_CENTURY/100)
        
 class TestJupiter(TestCase):
-
+    '''
+    Unit tests for orbital.py
+    '''
     def test_rotate3D(self):
         '''
         This test uses Murray & Dermott (2.124)
@@ -323,7 +329,7 @@ class TestJupiter(TestCase):
         self.assertAlmostEqual(0.121099, Z, places=6)
 
     def test_get_T(self):
-        self.assertAlmostEqual(-0.06266423,(2449256.189-2451545.0)/36525) # check Julian centuries
+        self.assertAlmostEqual(-0.06266423,(2449256.189-2451545.0)/Constants.DAYS_PER_CENTURY) # check Julian centuries
         
     def test_get_mean_longitude(self):
         self.assertAlmostEqual(np.radians(204.234),get_mean_longitude(T=-0.06266423)%(2*np.pi),places=3)

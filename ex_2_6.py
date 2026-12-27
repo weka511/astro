@@ -27,7 +27,7 @@ from time import strftime,time
 from matplotlib.pyplot import figure, show
 from matplotlib import rcParams
 import numpy as np
-from orbital import get_eccentric_anomaly, get_true_anomaly, get_XYZ, Constants
+from orbital import get_eccentric_anomaly, get_true_anomaly, get_XYZ, get_mean_anomaly
 from julian import Calendar
 
 __version__ = '1.0'
@@ -68,18 +68,13 @@ class Logger:
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
 
-def get_mean_anomaly(deltaT,n,offset=0):
-    '''
-    Calculate mean anomaly at specified time
-    '''
-    return offset + n * deltaT/Constants.DAYS_PER_MEAN_SIDEREAL_YEAR
+
     
 def get_position_earth(deltaT,a=1,e=0.0167,varpi=np.radians(102.996)):
     T = np.sqrt(a**3)       # Period in years
     n = 2*np.pi/T           # Mean motion (2.25)    
-    M = get_mean_anomaly(deltaT,n)  # Mean anomaly at time deltaT
-    E = get_eccentric_anomaly(e=e,M=M)
-    f = get_true_anomaly(e=e,E=E)
+    f = get_true_anomaly(e=e,E=get_eccentric_anomaly(e=e,
+                                                     M=get_mean_anomaly(deltaT,n)))
     r = a*(1 - e**2)/(1 + e*np.cos(f))
     return r*np.array([np.cos(f+varpi),np.sin(f+varpi),0])
 
@@ -87,7 +82,7 @@ def get_position_comet(deltaT,a=26.35441,e=0.96362,I=np.radians(113.405),
                        omega=np.radians(152.979),Omega=np.radians(139.430)):
     T = np.sqrt(a**3)       # Period in years
     n = 2*np.pi/T           # Mean motion (2.25)    
-    M = 0 + n * deltaT/Constants.DAYS_PER_MEAN_SIDEREAL_YEAR  # Mean anomaly at time deltaT
+    M = get_mean_anomaly(deltaT,n) 
     E = get_eccentric_anomaly(e=e,M=M)
     f = get_true_anomaly(e=e,E=E)
     r = a*(1 - e**2)/(1 + e*np.cos(f))  # min = 0.9588
