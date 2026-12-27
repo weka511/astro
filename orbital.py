@@ -23,10 +23,13 @@ from unittest import TestCase,main
 import numpy as np
 from julian import Calendar
 
-__version__ = '1.0'
+__version__ = '1.1'
 __author__ = 'Simon Crase'
 
- 
+
+class Constants:
+    DAYS_PER_MEAN_SIDEREAL_YEAR = 365.25#636
+
 def rotate3D(omega=0,I=0,Omega=0):
     '''
     Rotate coordinates in 3D: MS 2.119, 2.120, & 2.121
