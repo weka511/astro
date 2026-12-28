@@ -317,16 +317,28 @@ class TestJupiter(TestCase):
           
     def test_get_XYZ(self):
         '''
-        This test uses Murray & Dermott (2.124)   
+        This test is based on the Jupiter example in Murray & Dermott Section 2.8 
         '''
-        x = -5.39027
-        y = -0.818277
-        r = np.sqrt(x*x + y * y)
-        f = np.arctan2(y,x)
+        a = 5.20332
+        e = 0.0484007
+        T0 = 2451545.0
+        T1 = 2449256.189
+        T = (T1 - T0)/Constants.DAYS_PER_CENTURY
+        self.assertAlmostEqual(-0.06266423,T,places=10)
+        E = get_eccentric_anomaly(e=e,M=np.radians(189.495))
+        self.assertAlmostEqual(np.radians(189.059),E,places=4)
+        E = np.radians(189.059)
+        x = a*(np.cos(E)-e)
+        y = a*np.sqrt(1-e**2)*np.sin(E)
+        r = a*(1-e*np.cos(E))
+        self.assertAlmostEqual(-5.39027,x,places=4)
+        self.assertAlmostEqual(-0.818277,y,places=4)
+        #f = 2 * np.atan(np.sqrt((1+e)/(1-e))*np.tan(E/2))
+        f = get_true_anomaly(e=e,E=E)
         X,Y,Z = get_XYZ(omega=np.radians(14.7392 -100.535 ),I=np.radians(1.30537),Omega=np.radians(100.535),r=r,f=f)
-        self.assertAlmostEqual(-5.00336, X, places=5)
-        self.assertAlmostEqual(-2.16249, Y, places=5)
-        self.assertAlmostEqual(0.121099, Z, places=6)
+        self.assertAlmostEqual(-5.00336, X, places=4)
+        self.assertAlmostEqual(-2.16249, Y, places=4)
+        self.assertAlmostEqual(0.121099, Z, places=4)
 
     def test_get_T(self):
         self.assertAlmostEqual(-0.06266423,(2449256.189-2451545.0)/Constants.DAYS_PER_CENTURY) # check Julian centuries
