@@ -129,25 +129,15 @@ def get_longitude_of_perihelion(T=0,varpi0=14.75385,varpi_dot=839.93):
     '''
     return np.radians(varpi0 + varpi_dot * T / 3600)
 
-def get_true_anomaly(e=0,E=0,N=1000,atol=1e-12):
+def get_true_anomaly(e=0,E=0):
     '''
-    Solve equation 2.43 by the Newton-Raphson method to estimate f.
+    Use equation 2.46 to estimate f.
 
     Parameters: 
         E    Eccentric anomally
         e    Eccentricity
-        N    Maximum number of iterations
-        atol function raises ValueError if correction still exceeds atol after N iterations
     '''
-    cos_f = (np.cos(E) - e)/(1 - e*np.cos(E))
-    f = E  # E and F should be in same quadrant, so use E as starting value
-    for i in range(N):
-        if abs(f) < atol: return f
-        correction = (np.cos(f)-cos_f)/np.sin(f)
-        f += correction
-        if (abs(correction) < atol): return f
-        
-    raise ValueError(f'Correction {correction} is still greater than {atol} after {N} iterations.')       
+    return 2 * np.atan(np.sqrt((1+e)/(1-e))*np.tan(E/2))
 
 def get_xy(T=0,lambdaT=0,e=0.0484007,a=5.20332,varpi = 14.7392):
     '''
@@ -328,7 +318,6 @@ class TestJupiter(TestCase):
         self.assertAlmostEqual(-5.39027,x,places=4)
         self.assertAlmostEqual(-0.818277,y,places=4)
         f = 2 * np.atan(np.sqrt((1+e)/(1-e))*np.tan(E/2))
-        #f = get_true_anomaly(e=e,E=E)
         X,Y,Z = get_XYZ(omega=np.radians(14.7392 -100.535 ),I=np.radians(1.30537),Omega=np.radians(100.535),r=r,f=f)
         self.assertAlmostEqual(-5.00336, X, places=4)
         self.assertAlmostEqual(-2.16249, Y, places=4)
