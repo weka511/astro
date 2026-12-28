@@ -24,10 +24,8 @@ from csv import reader
 from logging import basicConfig,getLogger,INFO,FileHandler,StreamHandler,Formatter,DEBUG
 from pathlib import Path
 from time import strftime,time
-from matplotlib.pyplot import figure, show
-from matplotlib import rcParams
 import numpy as np
-from orbital import get_eccentric_anomaly, get_true_anomaly, get_XYZ, get_mean_anomaly
+from orbital import get_eccentric_anomaly, get_XYZ, get_mean_anomaly
 from julian import Calendar
 
 __version__ = '1.0'
@@ -38,9 +36,7 @@ def parse_args():
     Parse command line arguments
     '''
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--figs', default='./figs', help=f'Path to plots')
     parser.add_argument('--logs',default='./logs', help=f'Path to log files')
-    parser.add_argument('--show',default=False,action='store_true',help='Used to display figure')
     return parser.parse_args()
 
 
@@ -73,10 +69,9 @@ class Logger:
 def get_position_earth(deltaT,a=1,e=0.0167,varpi=np.radians(102.996)):
     T = np.sqrt(a**3)       # Period in years
     n = 2*np.pi/T           # Mean motion (2.25)    
-    f = get_true_anomaly(e=e,
-                         E=get_eccentric_anomaly(e=e,
-                                                 M=get_mean_anomaly(deltaT,n)))
-    r = a*(1 - e**2)/(1 + e*np.cos(f))
+    E = get_eccentric_anomaly(e=e,M=get_mean_anomaly(deltaT,n))
+    r = a*(1-e*np.cos(E))
+    f = 2 * np.atan(np.sqrt((1+e)/(1-e))*np.tan(E/2))    
     return r*np.array([np.cos(f+varpi),np.sin(f+varpi),0])
 
 def get_position_comet(deltaT,a=26.35441,e=0.96362,I=np.radians(113.408),
@@ -85,26 +80,19 @@ def get_position_comet(deltaT,a=26.35441,e=0.96362,I=np.radians(113.408),
     T = np.sqrt(a**3)       # Period in years
     n = 2*np.pi/T           # Mean motion (2.25)     
 
-    E = get_eccentric_anomaly(e=e,
-                              M=get_mean_anomaly(deltaT,n))
+    E = get_eccentric_anomaly(e=e,M=get_mean_anomaly(deltaT,n))
     x = a*(np.cos(E)-e)
     y = a*np.sqrt(1-e**2)*np.sin(E)
     r = a*(1-e*np.cos(E))
     f = 2 * np.atan(np.sqrt((1+e)/(1-e))*np.tan(E/2))
-    #r = a*(1 - e**2)/(1 + e*np.cos(f))  # min = 0.9588
     return get_XYZ(omega=omega,I=I,Omega=Omega,f=f,r=r)
 
-#Earth: [ 0.77376232 -0.65422745  0.        ]
-#Comet: [-3.46069655 -0.30495279 -5.73429515]
-#Separation: 7.136860346527017
-#Elapsed Time 0 m 3.80 s
 
 def main():
     '''
     Calculate position of Earth and Comet P/Swift-Tuttle on 14 August 2126,
     and, henece, calculate their separation.
     '''
-    rcParams['text.usetex'] = True
     start  = time()
     args = parse_args()
     Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
@@ -121,18 +109,12 @@ def main():
     print (f'Comet: {xyz1}')
     separation = np.linalg.norm(xyz0-xyz1)
     print(f'Separation: {separation}')
-    fig = figure(figsize=(12,12))
-    fig.suptitle(Path(__file__).stem)
-    ax1 = fig.add_subplot(1,1,1)
-    ...
-    fig.tight_layout(h_pad=2)
-    fig.savefig(Path(args.figs)/Path(__file__).stem)    
+
     elapsed = time() - start
     minutes = int(elapsed/60)
     seconds = elapsed - 60*minutes
     print (f'Elapsed Time {minutes} m {seconds:.2f} s')
-    if args.show:
-        show()
+
     
 if __name__ == '__main__':
     try:
