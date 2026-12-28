@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-#   Copyright (C) 2019 Simon Crase
+#   Copyright (C) 2019-2026 Simon Crase
 
 #   This program is free software: you can redistribute it and/or modify
 #   it under the terms of the GNU General Public License as published by
@@ -20,7 +20,7 @@
 from unittest import TestCase,main
 import numpy as np
 
-__version__ = '1.0'
+__version__ = '1.1'
 __author__ = 'Simon Crase'
 
 
@@ -35,7 +35,7 @@ class Calendar:
         Calculate Julian Date MD Appendex A
        
         Parameters: 
-            Y  Year (NB there is no year 0 - we got from 10 to 1
+            Y  Year (NB there is no year 0 - we got from -1 (1 BCE) to +1 (1 CE)
             M  Month:  1-12
             D  Day:    1-31    
             UT Universal Time:  
@@ -56,7 +56,7 @@ class Calendar:
             if D >= 15: return True
             raise ValueError(f'There is no such date as {Y}-{M}-{D}')
             
-        y,m = (Y-1,M+12) if M <= 2 else (Y,M)                                        # A.1
+        y,m = (Y-1,M+12) if M <= 2 else (Y,M)                                              # A.1
         B = np.floor(y/400) - np.floor(y/100) if is_gregorian() else -2                    # A.2
         return np.floor(365.25 * y) + np.floor(30.6001*(m+1)) + B + 1720996.5 + D + UT/24  # A.3
     
