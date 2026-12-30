@@ -326,7 +326,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 
 \begin{figure}[H]
 	\begin{center}
-		\caption[The impact parameter of a hyperbola]{The impact parameter of a hyperbola is the minimum distance from the focus to an asymptote.}\label{fig:test:particle}
+		\caption[The impact parameter of a hyperbola]{The impact parameter of a hyperbola, $p$, is the minimum distance from the focus to an asymptote.}\label{fig:test:particle}
 		\begin{tikzpicture}[
 			>=Stealth,
 			axis/.style={->, thick, black},
@@ -380,11 +380,15 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\end{align*}
 	In Figure \ref{fig:test:particle}, the mass $M$ is at the focus corresponding to $c>0$; the other branch of the hyperbola, and the other focus, are \emph{virtual}. Consider the asymptote:
 	\begin{align*}
-		y =& \frac{b}{a} x \\
+		y =& \frac{b}{a} x \text{, and the distance of any point from the focus is}\\
+		& \sqrt{(x-c)^2 + y^2}
+	\end{align*}
+	So the minimum distance, $p$ is given by:
+	\begin{align*}
 		p^2 =& {\Large \min_x} \bigg[(x-c)^2 + y^2\bigg]\\
 		=& {\Large \min_x} \bigg[(x-c)^2 + \frac{b^2}{a^2}x^2\bigg]\\
-		=& {\Large \min_x} \bigg[(1+\frac{b^2}{a^2})x^2 - 2cx\bigg] + c^2\\
-		=& {\Large \min_x}\bigg[\frac{c^2}{a^2}x^2 - 2cx\bigg] + c^2\\
+		=& {\Large \min_x} \bigg[\underbrace{\bigg(1+\frac{b^2}{a^2}\bigg)}_\text{$\frac{c^2}{a^2}$}x^2 - 2cx\bigg] + c^2\\
+	%	=& {\Large \min_x}\bigg[\frac{c^2}{a^2}x^2 - 2cx\bigg] + c^2\\
 		=& {\Large \min_x} \frac{c^2}{a^2} \bigg[x^2 - 2\frac{a^2}{c}x + \frac{a^4}{c^2}\bigg] +  c^2 - a^2\\
 		=& \underbrace{0}_\text{$min_x$} + \underbrace{\cancel{a^2} + b^2}_\textit{$c^2$} - \cancel{a^2}
 	\end{align*}
@@ -398,6 +402,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 \end{lemma}
 
 \begin{proof}
+	$ $ \newline
 	\begin{enumerate}
 		\item \eqref{eq:hyperbola:conservation:E} follows by letting $r\rightarrow\infty$ in \cite[(2.28)]{ssd}.
 		\item \eqref{eq:hyperbola:conservation:l} TBP
@@ -416,19 +421,22 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\begin{align*}
 		v^2 =& \dot{r}^2 + r^2\dot(f)^2 \numberthis \label{eq:major:axis:v}
 	\end{align*}
-	From the hyperbolic case of \cite[(2.20)]{ssd}
+	From the hyperbolic case  \cite[(2.15,2.17)]{ssd}
 	\begin{align*}
 		r =& \frac{a(e^2-1)}{1+e\cos f} \numberthis \label{eq:major:axis:r}
 	\end{align*}
-	Differentiating \eqref{eq:major:axis:r}:
+	Differentiating \eqref{eq:major:axis:r} and using
+	\begin{align*}
+		r^2 \dot{f} =& h\text{, from \cite[(2.6)]{ssd}}\\
+		=& n a^2 \sqrt{e^2-1} \text{, from \cite[(2.17,2.26)]{ssd}}\\
+	\end{align*}
+	we find
 	\begin{align*}
 		\dot{r} =& \frac{a(e^2-1) e \sin f \dot{f}}{(1+e\cos f)^2} \\
-		=& \frac{r e \sin f \dot{f}}{1+e\cos f} \numberthis \label{eq:major:axis:rdot}\\
-		r^2 \dot{f} =& h\text{, from \cite[(2.6)]{ssd}}\\
-		=& n a^2 \sqrt{e^2-1} \text{, from \cite[(2.17)]{ssd}}\\
-		\dot{r} =& \frac{r^2 e \sin f \dot{f}}{a(1-e^2)} \\
+		=& \frac{r e \sin f \dot{f}}{1+e\cos f} \\
+		=& \frac{r^2 e \sin f \dot{f}}{a(1-e^2)} \\
 		=& \frac{ n a^2 \sqrt{e^2-1} e \sin f}{a(1-e^2)}\\
-		=& \frac{ n \ a \ e \ \sin f}{\sqrt{e^2-1}}\\
+		=& \frac{ n \ a \ e \ \sin f}{\sqrt{e^2-1}} \numberthis \label{eq:major:axis:rdot}\\
 		r \dot{f} =& \frac{na}{\sqrt{e^2-1}}(1+e\cos f) \numberthis \label{eq:major:axis:fdot}
 	\end{align*}
 	Substituting \eqref{eq:major:axis:rdot} and \eqref{eq:major:axis:fdot} in \eqref{eq:major:axis:v} gives:
@@ -450,24 +458,44 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 		a =& \frac{MG}{v_\infty^2}  
 	\end{align*}
 \end{proof}
-The eccentricity of the orbit, $e$, and the pericentre distance, $r_0$, are given by:
+%The eccentricity of the orbit, $e$, and the pericentre distance, $r_0$, are given by:
+The  pericentre distance, $r_0$, is given by:
 \begin{align*}
-	e =& \sqrt{1 + \frac{b^2}{a^2}}\\
-	=& \sqrt{1+\frac{p^2}{\big(\frac{MG}{v_\infty^2}\big)^2}}\\
-	=& \sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}\\
+%	e =& \sqrt{1 + \frac{b^2}{a^2}}\\
+%	=& \sqrt{1+\frac{p^2}{\big(\frac{MG}{v_\infty^2}\big)^2}}\\
+%	=& \sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}\\
 	r_0 =& a(e-1)\\
 	=& \frac{MG}{v_\infty^2}\big(\sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}-1\big)
 \end{align*}
 
 \begin{lemma}
 	\begin{align*}
-		e =& \sqrt{1+2\frac{v_\infty^2}{v_0^2}}
+		v_0^2 =& \frac{2GM}{r_0}
 	\end{align*}
 \end{lemma}
-From \cite{enwiki:1390997521}
-\begin{align*}
-	v_0^2 =& \frac{2GM}{r0}
-\end{align*}
+
+\begin{proof}
+	TBP
+\end{proof}
+\begin{theorem}
+	\begin{align*}
+		e =& \sqrt{1+2\frac{v_\infty^2}{v_0^2}}
+	\end{align*}
+\end{theorem}
+\begin{proof}
+	From \cite{enwiki:1390997521}
+	\begin{align*}
+		v_0^2 =& \frac{2GM}{r0}\\
+		r_0 =& \frac{2GM}{v_0^2}\\
+		v_\infty^2 =& \frac{GM}{a}\\
+		a =& \frac{GM}{v_\infty^2 }\\
+		r_0 =& a(e-1)\\
+		e =& 1 + \frac{r_0}{a}\\
+		=& 1 +\frac{2GM/v_0^2}{GM/v_\infty^2}\\
+		=& 1 + 2\frac{v_\infty^2}{v_0^2}
+	\end{align*}
+\end{proof}
+
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
 Consider the relative motion form of 2 body problem.
