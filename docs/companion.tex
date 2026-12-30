@@ -455,23 +455,17 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 		Now let $r->\infty$
 		\begin{align*}
 		v_\infty^2 =& \frac{MG}{a} \text{, or}\\
-		a =& \frac{MG}{v_\infty^2}  
+		a =& \frac{MG}{v_\infty^2}  \numberthis \label{eq:a:v_infty}
 	\end{align*}
 \end{proof}
-%The eccentricity of the orbit, $e$, and the pericentre distance, $r_0$, are given by:
-The  pericentre distance, $r_0$, is given by:
-\begin{align*}
-%	e =& \sqrt{1 + \frac{b^2}{a^2}}\\
-%	=& \sqrt{1+\frac{p^2}{\big(\frac{MG}{v_\infty^2}\big)^2}}\\
-%	=& \sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}\\
-	r_0 =& a(e-1)\\
-	=& \frac{MG}{v_\infty^2}\big(\sqrt{1+\frac{p^2v_\infty^4}{M^2G^2}}-1\big)
-\end{align*}
 
-\begin{lemma}
+
+
+\begin{lemma}[Escape velocity, \cite{enwiki:1390997521}] \label{lemma:escape:velocity}
 	\begin{align*}
-		v_0^2 =& \frac{2GM}{r_0}
+		v_0^2 =& \frac{2GM}{r_0} 
 	\end{align*}
+	
 \end{lemma}
 
 \begin{proof}
@@ -483,15 +477,17 @@ The  pericentre distance, $r_0$, is given by:
 	\end{align*}
 \end{theorem}
 \begin{proof}
-	From \cite{enwiki:1390997521}
+	The  pericentre distance, $r_0$, is given by:
 	\begin{align*}
-		v_0^2 =& \frac{2GM}{r0}\\
-		r_0 =& \frac{2GM}{v_0^2}\\
-		v_\infty^2 =& \frac{GM}{a}\\
-		a =& \frac{GM}{v_\infty^2 }\\
-		r_0 =& a(e-1)\\
-		e =& 1 + \frac{r_0}{a}\\
-		=& 1 +\frac{2GM/v_0^2}{GM/v_\infty^2}\\
+		r_0 =& a(e-1) \text{, whence}\\
+		e =& 1 + \frac{r_0}{a}   \numberthis \label{eq:pericentre:hyperbola}
+	\end{align*}
+	From Lemma \ref{lemma:escape:velocity}
+	\begin{align*}
+		v_0^2 =& \frac{2GM}{r0} \text{, rearranging}\\
+		r_0 =& \frac{2GM}{v_0^2} \text{, and from \eqref{eq:a:v_infty}}\\
+		a =& \frac{GM}{v_\infty^2 } \text{. Now use \eqref{eq:pericentre:hyperbola}}\\
+		e =& 1 +\frac{2GM/v_0^2}{GM/v_\infty^2}\\
 		=& 1 + 2\frac{v_\infty^2}{v_0^2}
 	\end{align*}
 \end{proof}
