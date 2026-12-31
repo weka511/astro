@@ -27,10 +27,15 @@
 \usepackage{mathtools}
 \usepackage[nottoc]{tocbibind}\usepackage{thmtools} 
 \usepackage[all]{nowidow}
+\usepackage{subcaption}
 \usepackage{tikz}
 \usepackage{url}
 
-\usetikzlibrary{math,arrows.meta}
+\usetikzlibrary{math}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+
 %opening
 \title{Companion to Solar System Dynamics}
 \author{Simon Crase}
@@ -54,6 +59,7 @@
 \begin{document}
 
 \maketitle
+\setcounter{tocdepth}{2}
 \tableofcontents
 \listoftheorems[ignore={case}]
 \listoffigures
@@ -188,7 +194,7 @@ Exercises 1.1 and 1.2 both require Theorem \ref{thm:ratios:radii}, which depends
 
 \section{The Two-body problem}
 
-\subsection{Exercise 2.1: force proportional to the radial separation}
+\subsection{Exercise 2.1: Force proportional to radial separation}
 
 \begin{quotation}
 	Consider a two-body problem in which the force of attraction is proportional to the radial separation of the two bodies. Show that the motion of one mass with respect to the other is a centered ellipse\cite{ssd}.
@@ -317,17 +323,20 @@ Corollary \ref{cor:integral1} gives:
 \end{proof}
 
 
-\subsection{Exercise 2.3: A test particle approaches a planet}
+\subsection{Exercise 2.3: Deflection of a test particle by a planet}
 A test particle approaches a planet of mass $M$ and radius $R$ from infinity with speed $v_\infty$ and an \gls{gls:impact:parameter} $p$. (Note that \cite[Section 2.3]{ssd} uses $p$ to denote the semi-latus rectum, which is not in general equal to the impact parameter.)
 \begin{enumerate}
 	\item Use the particle's energy and angular momentum with respect to the planet to derive expressions for the semi-major axis and eccentricity of the hyperbolic orbit followed by the test particle, and for the pericentre distance $r_0$.
-	\item Show that the eccentricity may be written $e=1+2\frac{v_{\infty}^2}{v_0^2}$
+	\item Show that the eccentricity may be written $e=1+2\frac{v_{\infty}^2}{v_0^2}$ -- Theorem \ref{thm:hyperbolic:e}.
+	\item Calculate the overall deflection of the test particle's orbit after it leaves the vicinity of the planet.
 \end{enumerate}
 
 \begin{figure}[H]
 	\begin{center}
-		\caption[The impact parameter of a hyperbola]{The impact parameter of a hyperbola, $p$, is the minimum distance from the focus to an asymptote.}\label{fig:test:particle}
-		\begin{tikzpicture}[
+		\caption{A hyperbolic orbit}
+		\begin{subfigure}[h]{0.45\textwidth}
+				\caption[The impact parameter of a hyperbola]{The impact parameter of a hyperbola, $p$, is the minimum distance from the focus to an asymptote.}\label{fig:test:particle}
+			\begin{tikzpicture}[
 			>=Stealth,
 			axis/.style={->, thick, black},
 			asymptote/.style={dashed, gray},
@@ -336,37 +345,87 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 			perp/.style={dashed, gray},
 			]
 			
-			% 1. Define parameters and calculate the foci distance (c)
-			\tikzmath{
-				\a = 2;                     % Semi-transverse axis
-				\b = 1.5;                   % Semi-conjugate axis
-				\c = sqrt(\a^2 + \b^2);     % Distance from center to each focus
-				\tmax = 1.4;                % Parameter range for plotting branches
-			}
+				% 1. Define parameters and calculate the foci distance (c)
+				\tikzmath{
+					\a = 2;                     % Semi-transverse axis
+					\b = 1.5;                   % Semi-conjugate axis
+					\c = sqrt(\a^2 + \b^2);     % Distance from center to each focus
+					\tmax = 1.4;                % Parameter range for plotting branches
+				}
+				
+				% 2. Draw coordinate axes
+				\draw[axis] (0,0) -- (4.5,0) node[right] {$x$};
+				\draw[axis] (0,-3.5) -- (0,3.5) node[above] {$y$};
+				
+				% 3. Draw asymptotes: y = +/- (b/a)x
+				\draw[asymptote] (0,0) -- (4, {4*\b/\a});
+				\draw[asymptote] (0,0) -- (4, {-4*\b/\a});
+				
+				% 4. Plot the right and left branches using parametric equations:
+				%    x = +/- a * cosh(t), y = b * sinh(t)
+				\draw[hyperbola, domain=\tmax:-\tmax, samples=100, smooth] 
+				plot ({\a*cosh(\x)}, {\b*sinh(\x)});
+				
+				% 5. Plot vertices and calculated foci
+				%		\fill[black] (\a,0) circle (1.5pt) node[below right] {$V_1(\a,0)$};
+				
+				\node[focus, label=above right:{$M$}] at (\c,0) {};
+				
+				\draw[perp] (\c,0) -- ({\c-0.65*\b}, {0.65*\b*\a/\b}) node[midway,above] {p=b};
 			
-			% 2. Draw coordinate axes
-			\draw[axis] (0,0) -- (4.5,0) node[right] {$x$};
-			\draw[axis] (0,-3.5) -- (0,3.5) node[above] {$y$};
-			
-			% 3. Draw asymptotes: y = +/- (b/a)x
-			\draw[asymptote] (0,0) -- (4, {4*\b/\a});
-			\draw[asymptote] (0,0) -- (4, {-4*\b/\a});
-			
-			% 4. Plot the right and left branches using parametric equations:
-			%    x = +/- a * cosh(t), y = b * sinh(t)
-			\draw[hyperbola, domain=\tmax:-\tmax, samples=100, smooth] 
-			plot ({\a*cosh(\x)}, {\b*sinh(\x)});
-			
-			% 5. Plot vertices and calculated foci
-			%		\fill[black] (\a,0) circle (1.5pt) node[below right] {$V_1(\a,0)$};
-			
-			\node[focus, label=above right:{$M$}] at (\c,0) {};
-			
-			\draw[perp] (\c,0) -- ({\c-0.65*\b}, {0.65*\b*\a/\b}) node[midway,above] {p=b};
-			
-		\end{tikzpicture}
+			\end{tikzpicture}
+		\end{subfigure}
+		\;
+		\begin{subfigure}[h]{0.45\textwidth}
+			\caption{The particle is deflected through an angle $\psi=\pi-2f$}\label{fig:test:particle:deflection}
+			\begin{tikzpicture}[
+				>=Stealth,
+				axis/.style={->, thick, black},
+				asymptote/.style={dashed, gray},
+				hyperbola/.style={->,very thick, blue},
+				focus/.style={fill=red, circle, inner sep=5pt},
+				perp/.style={dashed, gray},
+				]
+				
+				% 1. Define parameters and calculate the foci distance (c)
+				\tikzmath{
+					\a = 2;                     % Semi-transverse axis
+					\b = 1.5;                   % Semi-conjugate axis
+					\c = sqrt(\a^2 + \b^2);     % Distance from center to each focus
+					\tmax = 1.4;                % Parameter range for plotting branches
+				}
+				
+				% 2. Draw coordinate axes
+				\draw[axis] (0,0) -- (4.5,0) node[right] {$x$};
+				\draw[axis] (0,-3.5) -- (0,3.5) node[above] {$y$};
+				
+				% 3. Draw asymptotes: y = +/- (b/a)x
+				\draw[asymptote] (0,0) -- (4, {4*\b/\a});
+				\draw[asymptote] (0,0) -- (4, {-4*\b/\a});
+				
+				% 4. Plot the right and left branches using parametric equations:
+				%    x = +/- a * cosh(t), y = b * sinh(t)
+				\draw[hyperbola, domain=\tmax:-\tmax, samples=100, smooth] 
+				plot ({\a*cosh(\x)}, {\b*sinh(\x)});
+				
+				% 5. Plot vertices and calculated foci
+				%		\fill[black] (\a,0) circle (1.5pt) node[below right] {$V_1(\a,0)$};
+				
+				\node[focus, label=above right:{$M$}] at (\c,0) {};
+				
+			%	\draw[perp] (\c,0) -- ({\c-0.65*\b}, {0.65*\b*\a/\b}) node[midway,above] {p=b};
+				
+				\draw[asymptote] (\c,0) -- (4+\c, {4*\b/\a});
+				
+				\draw (2*\c,0) coordinate (A) -- (\c,0) coordinate (B)
+				-- (4+\c, {4*\b/\a}) coordinate (C)
+				pic ["$f$", draw, ->] {angle};
+			\end{tikzpicture}
+		\end{subfigure}
 	\end{center}
 \end{figure}
+
+\subsubsection{Semi-major axis and eccentricity of the hyperbolic orbit}
 
 \begin{lemma}[Impact parameter of a hyperbola]The impact parameter of a hyperbola is equal to the semi-minor axis: $p=b$.
 \end{lemma}
@@ -419,7 +478,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 \begin{proof}
 	From \cite[(2.29)]{ssd}
 	\begin{align*}
-		v^2 =& \dot{r}^2 + r^2\dot(f)^2 \numberthis \label{eq:major:axis:v}
+		v^2 =& \dot{r}^2 + r^2\dot{f}^2 \numberthis \label{eq:major:axis:v}
 	\end{align*}
 	From the hyperbolic case  \cite[(2.15,2.17)]{ssd}
 	\begin{align*}
@@ -459,7 +518,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\end{align*}
 \end{proof}
 
-
+\subsubsection{Escape Velocity and Eccentricity}
 
 \begin{lemma}[Escape velocity, \cite{enwiki:1390997521}] \label{lemma:escape:velocity}
 	\begin{align*}
@@ -469,12 +528,10 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 \end{lemma}
 
 \begin{proof}
-	TBP
+	The result follows from \eqref{eq:major:axis:v2} if we let $a\rightarrow\infty$.
 \end{proof}
-\begin{theorem}
-	\begin{align*}
-		e =& \sqrt{1+2\frac{v_\infty^2}{v_0^2}}
-	\end{align*}
+
+\begin{theorem}[For a hyperbolic orbit $e = \sqrt{1+2\frac{v_\infty^2}{v_0^2}}$] \label{thm:hyperbolic:e}
 \end{theorem}
 \begin{proof}
 	The  pericentre distance, $r_0$, is given by:
@@ -489,6 +546,25 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 		a =& \frac{GM}{v_\infty^2 } \text{. Now use \eqref{eq:pericentre:hyperbola}}\\
 		e =& 1 +\frac{2GM/v_0^2}{GM/v_\infty^2}\\
 		=& 1 + 2\frac{v_\infty^2}{v_0^2}
+	\end{align*}
+\end{proof}
+
+\subsubsection{Calculate overall Deflection of Test Particle's Orbit}
+
+\begin{theorem}[The overall deflection of the test particle's orbit]
+	The overall deflection of the test particle's orbit, after it leaves the vicinity of the planet, $\psi$, is given by:
+	\begin{align*}
+		\sin \frac{\psi}{2} = e^{-1}
+	\end{align*}
+\end{theorem}
+\begin{proof}
+	With the notation of Figure \ref{fig:test:particle:deflection}
+	\begin{align*}
+		\psi =& \pi - 2 f\\
+		r =& \frac{a(e^2-1)}{1+e\cos f}\\
+		=& \frac{a(e^2-1)}{1+e\sin \frac{\psi}{2}}\\
+		\rightarrow & \infty \text{ as} \\
+		1+e\sin \frac{\psi}{2} \rightarrow& 0
 	\end{align*}
 \end{proof}
 
