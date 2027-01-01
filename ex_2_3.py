@@ -39,6 +39,9 @@ def parse_args():
     parser.add_argument('--figs', default='./figs', help=f'Path to plots')
     parser.add_argument('--logs',default='./logs', help=f'Path to log files')
     parser.add_argument('--show',default=False,action='store_true',help='Used to display figure')
+    parser.add_argument('-m',default=2,type=int)
+    parser.add_argument('-n',default=1000,type=int)
+    parser.add_argument('--body',choices=['jupiter','titan'],default='jupiter')
     return parser.parse_args()
 
 
@@ -65,21 +68,64 @@ class Logger:
         add_handler(FileHandler(path_name),Logger.instance,level=DEBUG)
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
-    
+
+def create_orbit(e=1.1,n=1000,a=1):
+    Z = np.zeros((n,2))
+    r0 = np.inf
+    B = np.pi/2
+    for i,f in enumerate(np.arange(-B,B,2*B/n)):
+        c = np.cos(f)
+        s = np.sin(f)
+        r = a*(e**2 - 1)/(1 + e*c)
+        Z[i,0] = r*c
+        Z[i,1] = r*s
+        r0  = min(r,r0)
+    return Z,r0
+ 
+def create_surface(n=100,R=1):
+    C = np.zeros((n,2))
+    for i in range(n):
+        theta = 2 * np.pi * i/n
+        C[i,0] = R * np.cos(theta)
+        C[i,1] = R * np.sin(theta)
+    return C
+
 def main():
     '''
-    Do whatever...
+    Calculate deflection for particle skimming Jupiter
     '''
     rcParams['text.usetex'] = True
     start  = time()
     args = parse_args()
-    Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')
+    Logger.create(f'{Path(args.logs)/Path(__file__).stem}{strftime('%Y%m%d%H%M%S')}.log')              
+    
+    G = 6.672e-11            # Table A.1
+    match args.body:
+        case 'jupiter':
+            M = 1898.6e24            # Table A.4
+            R = 71398000             # Table A.4
+            v_infty = 10000          # Exercise 2.3
+        case 'titan':
+            M = 1.345180354e23      # https://en.wikipedia.org/wiki/Titan_(moon)
+            R = 2574765             # https://en.wikipedia.org/wiki/Titan_(moon)     
+            v_infty = 5000          # Exercise 2.3
+            
+    a = G*M/v_infty**2
+    C = create_surface(R=R)
+
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
-    ax1 = fig.add_subplot(1,1,1)
-    ...
+    ax1 = fig.add_subplot(1,1,1,adjustable='box',aspect=1.0)
+    
+    ax1.scatter(C[:,0],C[:,1],s=1,label=f'{args.body.title()} surface,R={R}')
+    for e in [1.1,1.09,1.06]:
+        Z,r0 = create_orbit(e=e,n=args.n,a=a)
+        ax1.scatter(Z[:,0],Z[:,1],s=1,label=f'e={e},r0={r0:.0f}')
+        
+    ax1.legend()
     fig.tight_layout(h_pad=2)
-    fig.savefig(Path(args.figs)/Path(__file__).stem)    
+    fig.savefig(Path(args.figs)/Path(__file__).stem)
+    
     elapsed = time() - start
     minutes = int(elapsed/60)
     seconds = elapsed - 60*minutes
