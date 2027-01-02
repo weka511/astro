@@ -16,7 +16,7 @@
 #  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 '''
-Calculate deflection for particle skimming Jupiter
+Plot path of particle skimming Jupiter and estimate deflection
 '''
 
 from argparse import ArgumentParser
@@ -70,19 +70,34 @@ class Logger:
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
 
 def create_orbit(e=1.1,n=1000,a=1):
+    '''
+    Used to plot orbit
+    
+    Parameters:
+        e       Eccentricity
+        n       Number of points
+        a       Major axis
+    '''    
     Z = np.zeros((n,2))
     r0 = np.inf
     B = np.pi/2
+    p = a*(e**2 - 1)
     for i,f in enumerate(np.arange(-B,B,2*B/n)):
-        c = np.cos(f)
-        s = np.sin(f)
-        r = a*(e**2 - 1)/(1 + e*c)
-        Z[i,0] = r*c
-        Z[i,1] = r*s
+        cos_f = np.cos(f)
+        r = p/(1 + e*cos_f)
+        Z[i,0] = r*cos_f
+        Z[i,1] = r*np.sin(f)
         r0  = min(r,r0)
     return Z,r0
  
 def create_surface(n=100,R=1):
+    '''
+    Used to plot surface of primary
+    
+    Parameters:
+        n       Number of points
+        R       Radius in km
+    '''
     C = np.zeros((n,2))
     for i in range(n):
         theta = 2 * np.pi * i/n
@@ -92,7 +107,7 @@ def create_surface(n=100,R=1):
 
 def main():
     '''
-    Calculate deflection for particle skimming Jupiter
+    Plot path of particle skimming Jupiter and estimate deflection
     '''
     rcParams['text.usetex'] = True
     start  = time()
@@ -117,10 +132,12 @@ def main():
     fig.suptitle(Path(__file__).stem)
     ax1 = fig.add_subplot(1,1,1,adjustable='box',aspect=1.0)
     
-    ax1.scatter(C[:,0],C[:,1],s=1,label=f'{args.body.title()} surface,R={R}')
-    for e in [1.1,1.09,1.06]:
+    ax1.scatter(C[:,0],C[:,1],s=1,label=f'{args.body.title()} surface,R={R:,.0f}')
+    for e in [1.1,1.09,1.06,1.057]:
         Z,r0 = create_orbit(e=e,n=args.n,a=a)
-        ax1.scatter(Z[:,0],Z[:,1],s=1,label=f'e={e},r0={r0:.0f}')
+        psi = np.rad2deg(2*np.asin(1/e))
+        degree_symbol = r'$^\circ$'
+        ax1.scatter(Z[:,0],Z[:,1],s=1,label=rf'e={e},r0={r0:,.0f},$\psi=${psi:.2f}'+degree_symbol)
         
     ax1.legend()
     fig.tight_layout(h_pad=2)
