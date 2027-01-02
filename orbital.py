@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-# Copyright (C) 2019-2026 Greenweaves Software Limited
+# Copyright (C) 2019-2027 Greenweaves Software Limited
 
 # This is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,6 @@ from julian import Calendar
 
 __version__ = '1.1'
 __author__ = 'Simon Crase'
-
 
 class Constants:
     DAYS_PER_CENTURY = 36525
@@ -102,7 +101,7 @@ def get_eccentricity(T=0,e0=0.04839266,e_dot=-12280/1e8):
     Parameters:
         T        Number of Julian centuries since start of epoch
         e0       Eccentricity at t=0
-        e_dot    Time derivative of Eccentricity at t=0
+        e_dot    Time derivative of Eccentricity at T=0
     '''
     return e0 + e_dot * T
 
@@ -114,7 +113,7 @@ def get_semimajor_axis(T=0,a0=5.20336301,a_dot=60377/1e8):
      Parameters:
          T        Number of Julian centuries since start of epoch
          a0       Semi-major axis at start of epoch
-         a_dot
+         a_dot    Time derivative of semi-major axis at T=0
     '''
     return a0 + a_dot * T
 
@@ -125,7 +124,7 @@ def get_longitude_of_perihelion(T=0,varpi0=14.75385,varpi_dot=839.93):
     Parameters:
         T          Number of Julian centuries since start of epoch
         varpi0     Longitude at start of epoch
-        varpi_dot
+        varpi_dot  Time derivative of longitude at T=0
     '''
     return np.radians(varpi0 + varpi_dot * T / 3600)
 
@@ -139,12 +138,11 @@ def get_true_anomaly(e=0,E=0):
     '''
     return 2 * np.atan(np.sqrt((1+e)/(1-e))*np.tan(E/2))
 
-def get_xy(T=0,lambdaT=0,e=0.0484007,a=5.20332,varpi = 14.7392):
+def get_xy(lambdaT=0,e=0.0484007,a=5.20332,varpi = 14.7392):
     '''
     Compute 2D position using 2.41
 
     Parameters:
-        T          Number of Julian centuries np.since start of epoch
         lambdaT    Mean longitude in radians
         e          eccentricity
         a          Semi-major axis
@@ -156,7 +154,7 @@ def get_xy(T=0,lambdaT=0,e=0.0484007,a=5.20332,varpi = 14.7392):
 
 def get_eccentric_anomaly(e=0,M=0,rel_tol=1e-7, abs_tol=1e-9,N=10000,k=0.85):
     '''
-    Calculate eccentric anomaly by solving Kepler's equation - 2.52
+    Calculate eccentric anomaly by solving Kepler's equation - MD 2.52
 
     Parameters:
         e          Eccentricty of orbit
@@ -209,7 +207,7 @@ def create_orbit(planet,
          From        Starting time (Julian centuries)
          To          End time (Julian centuries)
          Incr        Interval from one sample to the next
-         is2D        Used to force a 2D calculcation
+         is2D        Used to force a 2D calculation
     '''
     a = planet['a']
     e = planet['e']
@@ -228,9 +226,9 @@ def create_orbit(planet,
 
     for t,T in generate_times(From=From,To=To,Incr=Incr):
         lambdaT = get_mean_longitude(T,lambda0=lambda0,lambda_dot=lambda_dot,Nr=Nr)        
-        x,y = get_xy(T=T,lambdaT=lambdaT,e=e,a=a,varpi=np.radians(varpi))
+        x,y = get_xy(lambdaT=lambdaT,e=e,a=a,varpi=np.radians(varpi))
         
-        try:     # This is a workaround for whether data ws hard coded or read by pandas
+        try:     # This is a workaround for whether data was hard coded or read by pandas
             xy = np.array([x,y,0]).T
         except ValueError:
             xy = np.array([x.item(),y.item(),0]).T
@@ -330,8 +328,7 @@ class TestJupiter(TestCase):
         self.assertAlmostEqual(np.radians(204.234),get_mean_longitude(T=-0.06266423)%(2*np.pi),places=3)
         
     def test_get_xy(self):
-        x,y = get_xy(T = -0.06266423,
-                     lambdaT = get_mean_longitude(T=-0.06266423),
+        x,y = get_xy(lambdaT = get_mean_longitude(T=-0.06266423),
                      e = get_eccentricity(T=-0.06266423),
                      a = get_semimajor_axis(-0.06266423),
                      varpi = get_longitude_of_perihelion(-0.06266423))
