@@ -15,7 +15,7 @@
 -|1.6|ex_1_6.py|Exercise 1.6 (e) Use the data in Appendix A to find the periods of all possible pairs of periods among the planets and the prograde satellites of Mars, Jupiter, Saturn, Uranus, and Neptune, with mean radii > 100 km and orbital eccentricities < 0.15. Taking i_max =7, show that thirty pairs of objects have ratios of orbital periods within epsilon-max of a permitted commensurability.
 -||ratios.py|Functions and classes to support exercises from Section 1.7
 2|||**The Two Body Problem**
-2.3|2.3|ex_2.3.py|Calculate deflection for particle skimming Jupiter
+2.3|2.3|ex_2.3.py|Plot path of particle skimming Jupiter and estimate deflection
 2.4|2.2|ex_2_2.py|Determine average times or orbital conjunction between Earth & Mars. Show that the minimum distance varies by factor of almost 2. Determine orbital motions over the period 1982-2002. 
 -|2.5|ex_2_5.py|In July 1994 the Galileo spacecraft, on its way to Jupiter, observed the fragments of Comet Shoemaker-Levy 9 impacting the planet. Calculate eccentric anomaly, true anomaly, radial distance from sun, and true longitude. Establish how much of unilluminated side of Jupiter was observable at the time of impact
 2.8|2.6|ex_2_6.py|Calculate separation between Comet P/Swift-Tuttle and Earth on 14 August 2026
