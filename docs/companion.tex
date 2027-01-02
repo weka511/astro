@@ -1,7 +1,7 @@
 \documentclass[]{article}
 
 
-% Copyright (c) 2026 Simon Crase
+% Copyright (c) 2019-2027 Simon Crase
 
 % This script is free software: you can redistribute it and/or modify
 % it under the terms of the GNU General Public License as published by
@@ -54,7 +54,7 @@
 	
 \newglossaryentry{gls:characteristic:energy}{
 	name={characteristic energy},
-	description={ the characteristic energy ($C_3$) is a measure of the excess specific energy over that required to just barely escape from a massive body. \cite{enwiki:1323378140} }}
+	description={The characteristic energy ($C_3$) is a measure of the excess specific energy over that required to just barely escape from a massive body. \cite{enwiki:1323378140} }}
 	
 \begin{document}
 
@@ -551,7 +551,7 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 
 \subsubsection{Calculate overall Deflection of Test Particle's Orbit}
 
-\begin{theorem}[The overall deflection of the test particle's orbit]
+\begin{theorem}[The overall deflection of the test particle's orbit]\label{thm:overall:deflection}
 	The overall deflection of the test particle's orbit, after it leaves the vicinity of the planet, $\psi$, is given by:
 	\begin{align*}
 		\sin \frac{\psi}{2} = e^{-1}
@@ -568,6 +568,23 @@ A test particle approaches a planet of mass $M$ and radius $R$ from infinity wit
 	\end{align*}
 \end{proof}
 
+For the numerical calculations in the example we use Lemma \ref{lemma:escape:velocity}:
+
+\begin{align*}
+	v_0^2 =& \frac{2GM}{r_0} \text{. Since}\\
+	r_0 >& R \text{, we have}\\
+	v_0^2 <& \frac{2GM}{R} \text{. Now use Theorem \ref{thm:hyperbolic:e}}\\
+	e =&1+2\frac{v_\infty^2}{v_0^2} \text{, so the inequality becomes}\\
+	e >& 1+2\frac{v_\infty^2R}{2GM}	\text{, whence Theorem \ref{thm:overall:deflection} gives}\\
+	\sin\frac{\psi}{2}<&\big[1+2\frac{v_\infty^2R}{2GM}\big]^{-1}\\
+	\sin\frac{\psi_{max}}{2}=&\big[1+2\frac{v_\infty^2R}{2GM}\big]^{-1}
+\end{align*}
+
+It turns out that $2\frac{v_\infty^2R}{2GM}$ is quite small, so we have:
+
+\begin{align*}
+	\sin\frac{\psi_{max}}{2} \approx &\big[1-2\frac{v_\infty^2R}{2GM}\big]
+\end{align*}
 \subsection{Exercise 2.4: relative motion form of 2 body problem}
 
 Consider the relative motion form of 2 body problem.
