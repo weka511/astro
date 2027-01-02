@@ -69,7 +69,7 @@ class Logger:
         add_handler(StreamHandler(),Logger.instance)   
         np.set_printoptions(linewidth=np.nan) # Prevent lines being split when we log numpy arrays
 
-def create_orbit(e=1.1,n=1000,a=1):
+def create_orbit(e=1.1,n=1000,a=1,MG=1):
     '''
     Used to plot orbit
     
@@ -79,6 +79,7 @@ def create_orbit(e=1.1,n=1000,a=1):
         a       Major axis
     '''    
     Z = np.zeros((n,2))
+    v = np.zeros((n))
     r0 = np.inf
     B = np.pi/2
     p = a*(e**2 - 1)
@@ -88,7 +89,8 @@ def create_orbit(e=1.1,n=1000,a=1):
         Z[i,0] = r*cos_f
         Z[i,1] = r*np.sin(f)
         r0  = min(r,r0)
-    return Z,r0
+        v[i] = np.sqrt(MG*(2/r + 1/a))
+    return Z,r0,v
  
 def create_surface(n=100,R=1):
     '''
@@ -128,18 +130,24 @@ def main():
     a = G*M/v_infty**2
     C = create_surface(R=R)
 
+    degree_symbol = r'$^\circ$'
+    ee = r'$e^{\prime}=$'
     fig = figure(figsize=(12,12))
     fig.suptitle(Path(__file__).stem)
-    ax1 = fig.add_subplot(1,1,1,adjustable='box',aspect=1.0)
+    ax1 = fig.add_subplot(1,2,1,adjustable='box',aspect=1.0)
+    ax2 = fig.add_subplot(1,2,2)
     
-    ax1.scatter(C[:,0],C[:,1],s=1,label=f'{args.body.title()} surface,R={R:,.0f}')
     for e in [1.1,1.09,1.06,1.057]:
-        Z,r0 = create_orbit(e=e,n=args.n,a=a)
+        Z,r0,v = create_orbit(e=e,n=args.n,a=a,MG=M*G)
         psi = np.rad2deg(2*np.asin(1/e))
-        degree_symbol = r'$^\circ$'
+        v0 = v.max()
+        e_prime = 1 + 2*v_infty**2/v0**2
         ax1.scatter(Z[:,0],Z[:,1],s=1,label=rf'e={e},r0={r0:,.0f},$\psi=${psi:.2f}'+degree_symbol)
-        
+        ax2.plot(v,label=f'e={e},$v_0=${v0:,.0f},{ee}{e_prime:.4f}')
+    ax1.scatter(C[:,0],C[:,1],s=1,label=rf'{args.body.title()} surface,R={R:,.0f}')    
     ax1.legend()
+    ax2.legend()
+    
     fig.tight_layout(h_pad=2)
     fig.savefig(Path(args.figs)/Path(__file__).stem)
     
